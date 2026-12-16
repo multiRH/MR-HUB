@@ -35,9 +35,8 @@ theme:
     - navigation.tabs
     - navigation.tabs.sticky
     - navigation.indexes
-    - navigation.instant
-    - navigation.instant.prefetch
-    - navigation.instant.progress
+    # No navigation.instant: the language switch must link to the same page in the other language, which the
+    # i18n plugin can only do on full page loads.
     - navigation.footer
     - navigation.top
     - toc.follow
@@ -68,6 +67,36 @@ plugins:
   # Google (no cookie banner needed under GDPR). `main.py build --offline` (used by tests) turns it off.
   - privacy:
       enabled: !ENV [MKDOCS_PRIVACY, true]
+  # Spanish version: docs/<page>.es.md next to docs/<page>.md, written by `main.py translate` (LLM, on demand).
+  # Pages without a translation fall back to English. Adds the language switch to the header.
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          name: English
+          default: true
+          build: true
+        - locale: es
+          name: Español
+          build: true
+          site_description: >-
+            Grupo de investigación MR-HUB: monitoreo con IoT para la investigación ambiental en El Salvador.
+          nav_translations:
+            Home: Inicio
+            Research: Investigación
+            Publications: Publicaciones
+            About: Acerca de
+            Agriculture: Agricultura
+            Air Quality: Calidad del aire
+            Frequency Analysis: Análisis de frecuencia
+            Mangroves: Manglares
+            Thermic Heat: Calor térmico
+            Urban Noise: Ruido urbano
+            Volcanic Activity: Actividad volcánica
+            Water Quality: Calidad del agua
 
 # Appends ?v=<content hash> to the files below, so browsers fetch them again after a change.
 hooks:

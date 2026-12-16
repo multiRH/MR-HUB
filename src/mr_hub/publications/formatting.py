@@ -49,6 +49,7 @@ KIND_LABELS: dict[Kind, str] = {
 }
 
 
-def format_short(publication: Publication) -> str:
-    """Short reference for the home page: linked title, then type and year."""
-    return f"[{publication.title}]({publication.link}) · {KIND_LABELS[publication.kind]}, {publication.year}"
+def format_short(publication: Publication, kind_labels: dict[Kind, str] | None = None) -> str:
+    """Short reference for the home page: linked title, then type and year (type in ``kind_labels``' language)."""
+    label = (kind_labels or KIND_LABELS)[publication.kind]
+    return f"[{publication.title}]({publication.link}) · {label}, {publication.year}"

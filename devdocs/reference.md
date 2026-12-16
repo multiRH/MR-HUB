@@ -32,6 +32,10 @@ Generated from the docstrings in `src/mr_hub/`.
 
 ::: mr_hub.research.summarize
 
+::: mr_hub.translation.pages
+
+::: mr_hub.website.i18n
+
 ## Publications
 
 ::: mr_hub.publications.update

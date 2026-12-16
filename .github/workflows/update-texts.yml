@@ -1,0 +1,47 @@
+name: Update the site texts
+
+# On demand only (Actions -> Update the site texts -> Run workflow), in one run with a language model:
+#   1. rewrites the introduction of the research-area pages from the abstracts of their publications
+#      (motivation, methods, implementation, results);
+#   2. updates the Spanish version: translates the rewritten area pages, every English page edited since its last
+#      translation, and the area names (publication titles are never translated);
+#   3. re-renders the generated sections.
+# It then opens a pull request, so a person reviews the texts before they are published.
+# Needs the secret OPENROUTER_API_KEY.
+
+on:
+  workflow_dispatch:
+    inputs:
+      areas:
+        description: "Area keys separated by spaces (see content/group.yaml); empty = all areas"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  texts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2  # only full version tags exist
+      - run: uv sync --locked
+      - name: Write and translate the texts
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          AREAS: ${{ inputs.areas }}
+        run: |
+          args=()
+          for key in $AREAS; do args+=(--area "$key"); done
+          uv run python main.py texts "${args[@]}" --report "$RUNNER_TEMP/report.md"
+      - name: Open a pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: automation/site-texts
+          delete-branch: true
+          commit-message: Update the site texts (area introductions and Spanish version)
+          title: Update the site texts (area introductions and Spanish version)
+          body-path: ${{ runner.temp }}/report.md
+          labels: content

@@ -5,6 +5,37 @@ All notable changes to the website and its tooling are listed here, newest first
 
 ## [Unreleased]
 
+### Spanish version of the site, translated on demand with a language model ([#6](https://github.com/multiRH/MR-HUB/pull/6))
+
+#### Added
+
+- The site in Spanish at `/es/`, with a language switch in the header that opens the same page in the other
+  language ([mkdocs-static-i18n](https://ultrabug.github.io/mkdocs-static-i18n/)). Menu names are translated in
+  `mkdocs.yml`; pages without a Spanish file fall back to English.
+- `main.py translate [--page PAGE | --all]` (LLM, on demand): translates the pages whose English changed (a hash of
+  the English text is kept in each Spanish page) and the area titles and descriptions (`content/group.es.yaml`),
+  then runs `render`. Generated sections are emptied before translation and filled by `render` in Spanish, so
+  publication titles and references stay as published. A translation is accepted only if it keeps the page's
+  markers, links, attribute lists, icons, headings and front matter (one retry). Prompts:
+  `prompts/translate_page.md`, `prompts/translate_areas.md`; model setting `MRHUB_TRANSLATE_MODEL`.
+- `main.py texts [--area KEY]`: the on-demand text update as one operation: area introductions (`summarize`), then
+  the Spanish version of every page whose English changed (`translate`), then `render`, with one report and one
+  cost line. `summarize` and `translate` remain for single steps.
+- Workflow *Update the site texts* (`update-texts.yml`, on demand) runs `texts` and opens a pull request.
+- `render` writes the generated sections of the Spanish pages and `docs/publication_list.es.md` with Spanish labels
+  (`src/mr_hub/website/i18n.py`).
+- First translation of all 11 pages and the 8 area names.
+- Developer docs page *Spanish version*.
+
+#### Changed
+
+- The workflow *Write research-area texts* (`summarize-areas.yml`) is replaced by *Update the site texts*.
+- Material's instant navigation is off: with it, the language switch would link to the first page loaded instead of
+  the current one.
+
+**OpenRouter usage:** 12 calls, 30,635 tokens (17,481 in / 13,154 out), $0.1665 (source: OpenRouter responses
+logged by `main.py translate` in `data/llm_usage.csv`). Coding-assistant tokens are not included.
+
 ### Publication type filter and an interactive Plotly chart ([#5](https://github.com/multiRH/MR-HUB/pull/5))
 
 #### Added

@@ -18,7 +18,10 @@ import re
 from pathlib import Path
 
 from mr_hub.data.models import Area, Group, Publication
-from mr_hub.publications.formatting import KIND_TITLES, format_entry, format_short, newest_first
+from mr_hub.publications.formatting import format_entry, format_short, newest_first
+from mr_hub.website.i18n import DEFAULT_LANGUAGE, LABELS, LANGUAGES, Labels, localized_group, localized_path
+
+EN = LABELS["en"]
 
 PUBLICATION_PAGE = "publication_list.md"
 HOME_PAGE = "index.md"
@@ -50,19 +53,17 @@ def replace_block(text: str, name: str, content: str) -> str:
     return pattern.sub(lambda _: f"{begin}\n{content.strip()}\n{end}", text)
 
 
-def render_type_filter() -> str:
+def render_type_filter(labels: Labels = EN) -> str:
     """Buttons that show only one publication type (hidden until ``publications.js`` makes them work)."""
-    buttons = ['<button type="button" data-kind="all" aria-pressed="true">All</button>']
+    buttons = [f'<button type="button" data-kind="all" aria-pressed="true">{labels.all_types}</button>']
     buttons += [
         f'<button type="button" data-kind="{kind}" aria-pressed="false">{title}</button>'
-        for kind, title in KIND_TITLES.items()
+        for kind, title in labels.kind_titles.items()
     ]
-    return (
-        '<div class="mrh-filter" role="group" aria-label="Show publication type" hidden>' + "".join(buttons) + "</div>"
-    )
+    return f'<div class="mrh-filter" role="group" aria-label="{labels.show_type}" hidden>' + "".join(buttons) + "</div>"
 
 
-def render_year_chart(publications: list[Publication], since: int) -> str:
+def render_year_chart(publications: list[Publication], since: int, labels: Labels = EN) -> str:
     """Publications per year and type: a Plotly chart drawn by ``publications.js`` from the JSON in ``data-chart``.
 
     Years run from ``since`` to the newest year, so years without publications show. A table with the same numbers
@@ -73,28 +74,29 @@ def render_year_chart(publications: list[Publication], since: int) -> str:
     newest = max(p.year for p in publications)
     years = list(range(min(since, *(p.year for p in publications)), newest + 1))
     counts = {
-        kind: [sum(1 for p in publications if p.kind == kind and p.year == y) for y in years] for kind in KIND_TITLES
+        kind: [sum(1 for p in publications if p.kind == kind and p.year == y) for y in years]
+        for kind in labels.kind_titles
     }
     data = {
         "years": years,
-        "kinds": [{"key": kind, "label": title} for kind, title in KIND_TITLES.items()],
+        "kinds": [{"key": kind, "label": title} for kind, title in labels.kind_titles.items()],
         "counts": counts,
     }
     chart = (
         f'<div class="mrh-pubs-chart" data-chart="{html.escape(json.dumps(data), quote=True)}" role="img" '
-        f'aria-label="Publications per year and type; the numbers are in the table below."></div>'
+        f'aria-label="{labels.chart}"></div>'
     )
-    header = "| Year | " + " | ".join(KIND_TITLES.values()) + " | Total |"
-    rule = "|---" * (len(KIND_TITLES) + 2) + "|"
+    header = f"| {labels.year} | " + " | ".join(labels.kind_titles.values()) + f" | {labels.total} |"
+    rule = "|---" * (len(labels.kind_titles) + 2) + "|"
     rows = [
         f"| {year} | "
-        + " | ".join(str(counts[kind][i]) for kind in KIND_TITLES)
+        + " | ".join(str(counts[kind][i]) for kind in labels.kind_titles)
         + f" | {sum(c[i] for c in counts.values())} |"
         for i, year in enumerate(years)
     ]
     table = [
         '<details class="mrh-chart__table" markdown>',
-        "<summary>Show as a table</summary>",
+        f"<summary>{labels.show_table}</summary>",
         "",
         header,
         rule,
@@ -120,50 +122,42 @@ def _tab(title: str, groups: list[tuple[str, list[Publication]]], group: Group) 
     return lines
 
 
-def render_publication_page(publications: list[Publication], group: Group) -> str:
-    """The whole publication list page: a chart per year and the list in two tabs, by year and by type."""
+def render_publication_page(publications: list[Publication], group: Group, labels: Labels = EN) -> str:
+    """The whole publication list page: a chart per year and the list in two tabs, by year and by type.
+
+    Publication titles and references stay as published in every language; only the labels change.
+    """
     ordered = newest_first(publications)
-    lines = [
-        GENERATED_NOTE,
-        "",
-        "# Publications",
-        "",
-        f"{len(publications)} publications co-authored by the MR-HUB members. "
-        "Members are in **bold**; titles link to the full text where available.",
-    ]
-    chart = render_year_chart(publications, group.since)
+    lines = [GENERATED_NOTE, "", f"# {labels.publications}", "", labels.intro.format(n=len(publications))]
+    chart = render_year_chart(publications, group.since, labels)
     if chart:
-        lines += ["", render_type_filter(), "", chart]
+        lines += ["", render_type_filter(labels), "", chart]
     years = sorted({p.year for p in publications}, reverse=True)
     by_year = [(str(year), [p for p in ordered if p.year == year]) for year in years]
-    by_type = [(heading, [p for p in ordered if p.kind == kind]) for kind, heading in KIND_TITLES.items()]
-    lines += ["", *_tab("By year", by_year, group), *_tab("By type", by_type, group)]
+    by_type = [(heading, [p for p in ordered if p.kind == kind]) for kind, heading in labels.kind_titles.items()]
+    lines += ["", *_tab(labels.by_year, by_year, group), *_tab(labels.by_type, by_type, group)]
     return "\n".join(lines).rstrip() + "\n"
 
 
-def render_area_block(publications: list[Publication], area_key: str, group: Group) -> str:
+def render_area_block(publications: list[Publication], area_key: str, group: Group, labels: Labels = EN) -> str:
     """Publication list of one research area."""
     entries = [p for p in newest_first(publications) if area_key in p.areas]
     if not entries:
-        return "*Publications on this topic will be listed here.*"
+        return labels.no_publications
     return "\n\n".join(format_entry(p, group.members) for p in entries)
 
 
-def render_home_stats(publications: list[Publication], group: Group) -> str:
+def render_home_stats(publications: list[Publication], group: Group, labels: Labels = EN) -> str:
     """Key figures on the home page."""
-    figures = [
-        (str(len(group.areas)), "research areas"),
-        (str(len(publications)), "publications"),
-        (str(len(group.members)), "core members, many researchers"),
-        (str(group.since), "working together since"),
-    ]
+    numbers = (len(group.areas), len(publications), len(group.members), group.since)
+    figures = [(str(n), label) for n, label in zip(numbers, labels.stats, strict=True)]
     tiles = "\n".join(f'<div class="mrh-stat"><strong>{n}</strong><span>{label}</span></div>' for n, label in figures)
     return f'<div class="mrh-stats" markdown>\n{tiles}\n</div>'
 
 
-def render_latest(publications: list[Publication]) -> str:
+def render_latest(publications: list[Publication], labels: Labels = EN) -> str:
     """The newest publications for the home page."""
-    return "\n".join(f"- {format_short(p)}" for p in newest_first(publications)[:LATEST_COUNT])
+    return "\n".join(f"- {format_short(p, labels.kind_labels)}" for p in newest_first(publications)[:LATEST_COUNT])
 
 
 def render_home_areas(group: Group) -> str:
@@ -198,29 +192,64 @@ def new_area_page(area: Area) -> str:
     )
 
 
-def render_pages(docs_dir: Path, publications: list[Publication], group: Group) -> dict[Path, str]:
+def render_pages(
+    docs_dir: Path,
+    publications: list[Publication],
+    group: Group,
+    translations: dict[str, dict[str, dict[str, str]]] | None = None,
+) -> dict[Path, str]:
     """Return the new content of every page with generated parts, keyed by path.
 
     Area pages that do not exist yet are generated from a skeleton. The ``summary`` sections are not touched here:
-    they are written by ``main.py summarize``.
+    they are written by ``main.py summarize`` (and translated by ``main.py translate``).
+
+    For every other language, the publication page is always generated, and the generated sections of the
+    translated pages that exist (``<page>.<lang>.md``) are filled in that language. ``translations`` maps a language
+    to its translated area fields (``content/group.<lang>.yaml``).
 
     Raises:
         MarkerError: If a page lacks its markers (the message names the page).
     """
-    pages: dict[Path, str] = {docs_dir / PUBLICATION_PAGE: render_publication_page(publications, group)}
+    pages = _render_language(docs_dir, publications, group, EN, "en", create_missing=True)
+    for language in LANGUAGES:
+        if language == DEFAULT_LANGUAGE:
+            continue
+        local = localized_group(group, (translations or {}).get(language, {}))
+        pages.update(_render_language(docs_dir, publications, local, LABELS[language], language, create_missing=False))
+    return pages
 
-    home = docs_dir / HOME_PAGE
-    pages[home] = _replace_in(home, "stats", render_home_stats(publications, group))
-    pages[home] = _replace_in(home, "areas", render_home_areas(group), text=pages[home])
-    pages[home] = _replace_in(home, "latest", render_latest(publications), text=pages[home])
 
-    research = docs_dir / RESEARCH_PAGE
-    pages[research] = _replace_in(research, "areas", render_research_areas(group))
+def _render_language(
+    docs_dir: Path,
+    publications: list[Publication],
+    group: Group,
+    labels: Labels,
+    language: str,
+    *,
+    create_missing: bool,
+) -> dict[Path, str]:
+    def path(page: str) -> Path:
+        return docs_dir / localized_path(page, language)
+
+    pages: dict[Path, str] = {path(PUBLICATION_PAGE): render_publication_page(publications, group, labels)}
+
+    home = path(HOME_PAGE)
+    if create_missing or home.exists():
+        pages[home] = _replace_in(home, "stats", render_home_stats(publications, group, labels))
+        pages[home] = _replace_in(home, "areas", render_home_areas(group), text=pages[home])
+        pages[home] = _replace_in(home, "latest", render_latest(publications, labels), text=pages[home])
+
+    research = path(RESEARCH_PAGE)
+    if create_missing or research.exists():
+        pages[research] = _replace_in(research, "areas", render_research_areas(group))
 
     for area in group.areas:
-        page = docs_dir / area.page
+        page = path(area.page)
+        if not page.exists() and not create_missing:
+            continue
         text = _read(page) if page.exists() else new_area_page(area)
-        pages[page] = _replace_in(page, "publications", render_area_block(publications, area.key, group), text=text)
+        block = render_area_block(publications, area.key, group, labels)
+        pages[page] = _replace_in(page, "publications", block, text=text)
     return pages
 
 

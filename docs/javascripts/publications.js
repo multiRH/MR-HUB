@@ -1,6 +1,7 @@
 // Publications page: the type filter (All / Journals / Chapters / Conference papers) and the chart of
-// publications per year, drawn with Plotly. Runs on every page load, including Material's instant navigation,
-// and does nothing on pages without these elements. Plotly (docs/javascripts/vendor, MIT) is loaded only here.
+// publications per year, drawn with Plotly. Runs on every page load (through Material's document$, which also
+// covers instant navigation if it is turned on again) and does nothing on pages without these elements.
+// Plotly (docs/javascripts/vendor, MIT) is loaded only here.
 (function () {
   "use strict";
 

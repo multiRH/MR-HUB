@@ -37,7 +37,7 @@ uv run pre-commit install                 # checks on every commit
 uv run mkdocs serve                       # preview the website at http://127.0.0.1:8000
 uv run python main.py update              # add new publications from OpenAlex, re-render the pages
 uv run python main.py classify            # sort publications into research areas (keyword rules; --check to test them)
-uv run python main.py summarize           # rewrite the research-area texts (LLM, needs OPENROUTER_API_KEY)
+uv run python main.py texts               # rewrite the area texts + update the Spanish version (LLM, on demand)
 uv run python main.py render              # re-render the generated sections after editing content/
 uv run python main.py images              # shrink photos, write card thumbnails
 uv run python main.py build               # strict build: website -> site/, developer docs -> site/dev/
@@ -54,8 +54,11 @@ uv run python -m pytest                   # tests (no network needed)
   adds new DOIs, fetches their abstracts and keywords (OpenAlex, Crossref, publisher pages) and sorts them into
   research areas with keyword rules from `content/group.yaml` (no language model).
   It runs monthly and on demand in GitHub Actions and opens a pull request.
-- `main.py summarize` writes each research area's introduction (motivation, methods, implementation, results) from
-  the abstracts, on demand, as a pull request for review.
+- The site is also in Spanish (`/es/`, language switch in the header).
+- `main.py texts` updates the language-model texts in one on-demand operation: it writes each research area's
+  introduction (motivation, methods, implementation, results) from the abstracts, then translates every page whose
+  English changed into Spanish (publication titles stay as published). On GitHub it runs as the *Update the site
+  texts* workflow and opens a pull request for review.
 - Every push to `main` builds the website and the developer docs and publishes both on GitHub Pages.
 
 ## Structure
