@@ -12,7 +12,7 @@ hide:
 
 <div markdown>
 
-# Low-cost sensing for a better-measured El Salvador
+# IoT Monitoring for Environmental Research in El&nbsp;Salvador
 
 <p class="mrh-lead">The Multi-Research-HUB (MR-HUB) combines IoT stations, data platforms and machine learning to
 monitor the environment where official measurements are scarce: volcanic gases, air quality, noise, urban heat,

@@ -17,6 +17,8 @@ All notable changes to the website and its tooling are listed here, newest first
 #### Changed
 
 - Home page: "core members, many researchers" instead of "many student co-authors" (also in the README).
+- Home page title: "IoT Monitoring for Environmental Research in El Salvador" (was "Low-cost sensing for a
+  better-measured El Salvador").
 
 **OpenRouter usage:** no calls.
 
