@@ -67,7 +67,8 @@ src/mr_hub/                 Python package: core/ (settings), data/ (models, YAM
                             website/ (generated sections, images, build)
 content/                    group.yaml (members, areas), publications.yaml, abstracts.yaml
 prompts/                    prompt for the language model (area texts)
-docs/                       website pages; stylesheets/extra.css holds the theme
+docs/                       website pages; stylesheets/extra.css holds the theme,
+                            javascripts/ the publication filter and chart (Plotly)
 devdocs/                    developer documentation (Read the Docs theme)
 tests/                      pytest suite
 mkdocs.yml, mkdocs.dev.yml  site configurations

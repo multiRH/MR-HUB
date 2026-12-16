@@ -11,6 +11,8 @@ The publication list page is generated as a whole.
 
 from __future__ import annotations
 
+import html
+import json
 import posixpath
 import re
 from pathlib import Path
@@ -48,81 +50,73 @@ def replace_block(text: str, name: str, content: str) -> str:
     return pattern.sub(lambda _: f"{begin}\n{content.strip()}\n{end}", text)
 
 
-CHART_WIDTH = 420
-CHART_HEIGHT = 200
-CHART_TOP = 26  # room for the value labels above the bars
-CHART_BOTTOM = 26  # room for the year labels
-CHART_RADIUS = 4  # rounded top of each bar; the end on the baseline stays square
-
-
-def _bar_path(x: float, width: float, top: float, base: float) -> str:
-    r = min(CHART_RADIUS, base - top, width / 2)
+def render_type_filter() -> str:
+    """Buttons that show only one publication type (hidden until ``publications.js`` makes them work)."""
+    buttons = ['<button type="button" data-kind="all" aria-pressed="true">All</button>']
+    buttons += [
+        f'<button type="button" data-kind="{kind}" aria-pressed="false">{title}</button>'
+        for kind, title in KIND_TITLES.items()
+    ]
     return (
-        f"M{x:.1f},{base:.1f}V{top + r:.1f}Q{x:.1f},{top:.1f} {x + r:.1f},{top:.1f}"
-        f"H{x + width - r:.1f}Q{x + width:.1f},{top:.1f} {x + width:.1f},{top + r:.1f}V{base:.1f}Z"
+        '<div class="mrh-filter" role="group" aria-label="Show publication type" hidden>' + "".join(buttons) + "</div>"
     )
 
 
 def render_year_chart(publications: list[Publication], since: int) -> str:
-    """Bar chart (inline SVG, no JavaScript) of publications per year, from ``since`` to the newest year.
+    """Publications per year and type: a Plotly chart drawn by ``publications.js`` from the JSON in ``data-chart``.
 
-    Each year is labelled with its count, has a hover tooltip (``<title>``) and is listed in a table below, so the
-    chart is readable without colour or a mouse. Colours come from ``extra.css`` (light and dark scheme).
+    Years run from ``since`` to the newest year, so years without publications show. A table with the same numbers
+    is always included (it is the view without JavaScript, and the accessible one).
     """
     if not publications:
         return ""
-    counts: dict[int, int] = {}
-    for publication in publications:
-        counts[publication.year] = counts.get(publication.year, 0) + 1
-    years = list(range(min(since, *counts), max(counts) + 1))
-    most = max(counts.values())
-    base = CHART_HEIGHT - CHART_BOTTOM
-    slot = CHART_WIDTH / len(years)
-    bar = min(48.0, slot * 0.62)
-    summary = ", ".join(f"{year}: {counts.get(year, 0)}" for year in years)
-    parts = [
-        '<figure class="mrh-chart">',
-        f'<svg viewBox="0 0 {CHART_WIDTH} {CHART_HEIGHT}" role="img" aria-labelledby="pubs-per-year-title">',
-        f'<title id="pubs-per-year-title">Publications per year. {summary}.</title>',
-        f'<line class="mrh-chart__axis" x1="0" y1="{base}" x2="{CHART_WIDTH}" y2="{base}"/>',
+    newest = max(p.year for p in publications)
+    years = list(range(min(since, *(p.year for p in publications)), newest + 1))
+    counts = {
+        kind: [sum(1 for p in publications if p.kind == kind and p.year == y) for y in years] for kind in KIND_TITLES
+    }
+    data = {
+        "years": years,
+        "kinds": [{"key": kind, "label": title} for kind, title in KIND_TITLES.items()],
+        "counts": counts,
+    }
+    chart = (
+        f'<div class="mrh-pubs-chart" data-chart="{html.escape(json.dumps(data), quote=True)}" role="img" '
+        f'aria-label="Publications per year and type; the numbers are in the table below."></div>'
+    )
+    header = "| Year | " + " | ".join(KIND_TITLES.values()) + " | Total |"
+    rule = "|---" * (len(KIND_TITLES) + 2) + "|"
+    rows = [
+        f"| {year} | "
+        + " | ".join(str(counts[kind][i]) for kind in KIND_TITLES)
+        + f" | {sum(c[i] for c in counts.values())} |"
+        for i, year in enumerate(years)
     ]
-    for index, year in enumerate(years):
-        count = counts.get(year, 0)
-        centre = slot * index + slot / 2
-        top = base - (base - CHART_TOP) * count / most
-        noun = "publication" if count == 1 else "publications"
-        parts.append(f'<g class="mrh-chart__col" tabindex="0"><title>{year}: {count} {noun}</title>')
-        parts.append(
-            f'<rect class="mrh-chart__hit" x="{slot * index:.1f}" y="0" width="{slot:.1f}" height="{CHART_HEIGHT}"/>'
-        )
-        if count:
-            parts.append(f'<path class="mrh-chart__bar" d="{_bar_path(centre - bar / 2, bar, top, base)}"/>')
-        parts.append(f'<text class="mrh-chart__value" x="{centre:.1f}" y="{top - 7:.1f}">{count}</text>')
-        parts.append(f'<text class="mrh-chart__year" x="{centre:.1f}" y="{base + 18}">{year}</text></g>')
-    parts.append("</svg>")
-    parts.append("<figcaption>Publications per year</figcaption>")
-    parts.append("</figure>")
-    table = ["| Year | Publications |", "|---|---|", *(f"| {year} | {counts.get(year, 0)} |" for year in years)]
-    details = [
+    table = [
         '<details class="mrh-chart__table" markdown>',
         "<summary>Show as a table</summary>",
         "",
-        *table,
+        header,
+        rule,
+        *rows,
         "",
         "</details>",
     ]
-    return "\n".join(parts) + "\n\n" + "\n".join(details)
+    return chart + "\n\n" + "\n".join(table)
 
 
 def _tab(title: str, groups: list[tuple[str, list[Publication]]], group: Group) -> list[str]:
-    """One content tab: a heading per group (plain HTML, so the page's table of contents stays short) and entries."""
+    """One content tab: a heading per group (plain HTML, so the page's table of contents stays short) and entries.
+
+    Each entry carries its type (``data-kind``), so the type filter can hide the others.
+    """
     lines = [f'=== "{title}"', ""]
     for heading, entries in groups:
         if not entries:
             continue
-        lines += [f'    <h3 class="mrh-pub-group">{heading} <span>{len(entries)}</span></h3>', ""]
+        lines += [f'    <h3 class="mrh-pub-group">{heading}</h3>', ""]
         for entry in entries:
-            lines += ["    " + format_entry(entry, group.members), ""]
+            lines += ["    " + format_entry(entry, group.members), f'    {{ .mrh-pub data-kind="{entry.kind}" }}', ""]
     return lines
 
 
@@ -139,7 +133,7 @@ def render_publication_page(publications: list[Publication], group: Group) -> st
     ]
     chart = render_year_chart(publications, group.since)
     if chart:
-        lines += ["", chart]
+        lines += ["", render_type_filter(), "", chart]
     years = sorted({p.year for p in publications}, reverse=True)
     by_year = [(str(year), [p for p in ordered if p.year == year]) for year in years]
     by_type = [(heading, [p for p in ordered if p.kind == kind]) for kind, heading in KIND_TITLES.items()]

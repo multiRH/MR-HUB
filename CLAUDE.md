@@ -31,5 +31,9 @@ uv run pre-commit run --all-files
 - Photos: keep each under 500 KB (a test checks); after adding one run `main.py images`. Home cards use
   `images_index/thumbs/*.jpg` with `{ loading=lazy width=800 height=450 }`.
 - Theme colours and layout: `docs/stylesheets/extra.css` (teal `#0f766e`, lava accent `#c2410c`).
+- Publications page script: `docs/javascripts/publications.js` (runs via Material's `document$`). Plotly is vendored,
+  byte-identical, in `docs/javascripts/vendor/` (excluded from hooks; a test checks its SHA-256): to upgrade, verify
+  the npm package integrity, replace the file and update the hash. Plotly annotations on a category axis need the
+  category index as `x`, not the year string.
 - Material for MkDocs reaches end of life on 2027-05-05; Zensical (its successor) already builds this `mkdocs.yml`.
 - `.tmp/` holds local notes and is never committed.

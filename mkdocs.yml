@@ -72,6 +72,9 @@ plugins:
 extra_css:
   - stylesheets/extra.css
 
+extra_javascript:
+  - javascripts/publications.js
+
 extra:
   generator: false
   social:

@@ -46,7 +46,8 @@ content/
   publications.yaml         all publications
   abstracts.yaml            abstracts by DOI, with their source
 prompts/                    prompts for the language model (system + human)
-docs/                       public website (MkDocs, Material theme), stylesheets/extra.css
+docs/                       public website (MkDocs, Material theme), stylesheets/extra.css,
+                            javascripts/publications.js (type filter, Plotly chart; vendor/ = Plotly)
 devdocs/                    these developer docs (MkDocs, readthedocs theme)
 tests/                      pytest, no network needed
 mkdocs.yml, mkdocs.dev.yml  site configurations
