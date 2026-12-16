@@ -39,6 +39,7 @@ src/mr_hub/
   research/classify.py      sorting publications into research areas (keyword rules)
   research/summarize.py     writing the research-area texts (language model)
   website/sections.py       generated page sections between markers
+  website/cache_busting.py  MkDocs hook: ?v=<content hash> on the site's CSS and JS
   website/build.py          building both sites with MkDocs
   website/images.py         photo resizing and card thumbnails
 content/

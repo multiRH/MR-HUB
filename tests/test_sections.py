@@ -90,8 +90,8 @@ def test_chart_script_and_vendored_plotly() -> None:
     config = (REPO_ROOT / "mkdocs.yml").read_text(encoding="utf-8")
     assert "extra_javascript:\n  - javascripts/publications.js" in config
     script = (REPO_ROOT / "docs" / "javascripts" / "publications.js").read_text(encoding="utf-8")
-    assert '"vendor/plotly-basic.min.js"' in script and "document$" in script
-    plotly = (REPO_ROOT / "docs" / "javascripts" / "vendor" / "plotly-basic.min.js").read_bytes()
+    assert '"vendor/plotly-basic-4.3.1.min.js"' in script and "document$" in script
+    plotly = (REPO_ROOT / "docs" / "javascripts" / "vendor" / "plotly-basic-4.3.1.min.js").read_bytes()
     # plotly.js-basic-dist-min 4.3.1 from npm (package integrity checked when it was added); keep it byte-identical
     assert hashlib.sha256(plotly).hexdigest() == "ca71d82704e1e7fbc7cd0b8813845b048bbb0f56e4dae66188d2be2dc3f1f9aa"
 
@@ -183,3 +183,30 @@ def test_every_area_page_is_in_the_menu() -> None:
     nav = (REPO_ROOT / "mkdocs.yml").read_text(encoding="utf-8")
     for area in load_group(REPO_ROOT / "content" / "group.yaml").areas:
         assert f": {area.page}" in nav, f"add {area.page} to the nav in mkdocs.yml"
+
+
+def test_cache_busting_versions_local_files(tmp_path: Path) -> None:
+    from mkdocs.config.config_options import ExtraScriptValue
+
+    from mr_hub.website.cache_busting import on_config, versioned
+
+    (tmp_path / "css").mkdir()
+    (tmp_path / "css" / "a.css").write_text("a {}", encoding="utf-8")
+    (tmp_path / "b.js").write_text("1", encoding="utf-8")
+    first = versioned(tmp_path, "css/a.css")
+    assert first.startswith("css/a.css?v=") and len(first) == len("css/a.css?v=") + 8
+    assert versioned(tmp_path, "missing.css") == "missing.css"
+    assert versioned(tmp_path, "https://cdn.example/x.js") == "https://cdn.example/x.js"
+    assert versioned(tmp_path, "css/a.css?v=1") == "css/a.css?v=1"
+    (tmp_path / "css" / "a.css").write_text("a { color: red }", encoding="utf-8")
+    assert versioned(tmp_path, "css/a.css") != first  # new content, new URL
+
+    script = ExtraScriptValue("b.js")
+    config = {"docs_dir": str(tmp_path), "extra_css": ["css/a.css"], "extra_javascript": [script, "b.js"]}
+    on_config(config)
+    assert config["extra_css"][0].startswith("css/a.css?v=")
+    assert script.path.startswith("b.js?v=") and config["extra_javascript"][1].startswith("b.js?v=")
+
+
+def test_site_uses_cache_busting() -> None:
+    assert "hooks:\n  - src/mr_hub/website/cache_busting.py" in (REPO_ROOT / "mkdocs.yml").read_text(encoding="utf-8")

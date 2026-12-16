@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  const PLOTLY_URL = new URL("vendor/plotly-basic.min.js", document.currentScript.src).href;
+  const PLOTLY_URL = new URL("vendor/plotly-basic-4.3.1.min.js", document.currentScript.src).href;
   // Categorical slots 1-3 of the validated default palette, stepped for each scheme (dataviz checks).
   const COLORS = {
     light: { journal: "#257de0", proceedings: "#f47230", chapter: "#00b894" },

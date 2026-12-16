@@ -15,6 +15,8 @@ All notable changes to the website and its tooling are listed here, newest first
   totals above the bars, hover values, redrawn for dark mode). Plotly's basic bundle (4.3.1, MIT) is self-hosted in
   `docs/javascripts/vendor/` and loaded only on the publications page by `docs/javascripts/publications.js`, which
   also works with Material's instant navigation. The table view stays as the version without JavaScript.
+- Cache busting: an MkDocs hook (`src/mr_hub/website/cache_busting.py`) appends `?v=<content hash>` to the site's own
+  stylesheet and script, and the Plotly file name carries its version, so browsers fetch them again after a change.
 
 #### Changed
 
@@ -23,7 +25,8 @@ All notable changes to the website and its tooling are listed here, newest first
 
 #### Removed
 
-- The inline SVG chart from #4: it was not visible to readers, replaced by the Plotly chart.
+- The inline SVG chart from #4, replaced by the Plotly chart. On desktop it showed black bars: browsers kept the
+  previous `extra.css` (GitHub Pages allows 10 minutes of caching), which had no bar colour yet.
 
 **OpenRouter usage:** no calls.
 
