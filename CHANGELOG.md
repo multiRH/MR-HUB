@@ -5,7 +5,7 @@ All notable changes to the website and its tooling are listed here, newest first
 
 ## [Unreleased]
 
-### Publications per year, sorting by year or type (`feature/publications-chart`)
+### Publications per year, sorting by year or type ([#4](https://github.com/multiRH/MR-HUB/pull/4))
 
 #### Added
 
