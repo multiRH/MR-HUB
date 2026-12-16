@@ -1,0 +1,288 @@
+/* MR-HUB theme: crater-lake teal from the logo, with a warm lava accent. */
+
+:root {
+  --mrh-teal: #0f766e;
+  --mrh-teal-dark: #115e59;
+  --mrh-teal-soft: #ccfbf1;
+  --mrh-lava: #c2410c;
+  --mrh-radius: 1rem;
+}
+
+/* ---------- Palette ---------- */
+
+[data-md-color-scheme="default"] {
+  --md-footer-fg-color: #1f2a28;
+  --md-footer-fg-color--light: #46524f;
+  --md-footer-fg-color--lighter: #5b6764;
+  --md-primary-fg-color: var(--mrh-teal);
+  --md-primary-fg-color--light: #14b8a6;
+  --md-primary-fg-color--dark: var(--mrh-teal-dark);
+  --md-accent-fg-color: var(--mrh-lava);
+  --md-typeset-a-color: var(--mrh-teal);
+  --md-default-bg-color: #ffffff;
+  --mrh-surface: #f6faf9;
+  --mrh-border: #e2ebe9;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-hue: 180;
+  --md-primary-fg-color: #2dd4bf;
+  --md-primary-fg-color--light: #5eead4;
+  --md-primary-fg-color--dark: #14b8a6;
+  --md-primary-bg-color: #0b1514;
+  --md-accent-fg-color: #fb923c;
+  --md-typeset-a-color: #5eead4;
+  --md-default-bg-color: #0e1716;
+  --mrh-surface: #14211f;
+  --mrh-border: #22332f;
+}
+
+/* ---------- Light header (instead of a solid colour bar) ---------- */
+
+.md-header,
+.md-tabs {
+  background-color: color-mix(in srgb, var(--md-default-bg-color) 85%, transparent);
+  color: var(--md-default-fg-color);
+  backdrop-filter: saturate(180%) blur(12px);
+}
+
+.md-header {
+  box-shadow: 0 1px 0 var(--mrh-border);
+}
+
+.md-tabs {
+  border-bottom: 1px solid var(--mrh-border);
+}
+
+.md-tabs__link {
+  opacity: 0.75;
+  font-weight: 500;
+}
+
+.md-tabs__link--active,
+.md-tabs__link:hover {
+  color: var(--md-primary-fg-color);
+  opacity: 1;
+}
+
+.md-header__button.md-logo img {
+  height: 1.8rem;
+  border-radius: 0.35rem;
+}
+
+.md-search__form {
+  border-radius: 999px;
+  background-color: var(--mrh-surface);
+}
+
+/* Search field: dark text on the light header */
+.md-search__input,
+.md-search__icon {
+  color: var(--md-default-fg-color);
+}
+
+.md-search__input::placeholder {
+  color: var(--md-default-fg-color--light);
+}
+
+/* ---------- Typography ---------- */
+
+.md-typeset h1 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset h2 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.md-typeset img {
+  border-radius: var(--mrh-radius);
+}
+
+/* Photo credit under an image: write it as a paragraph with {.caption} */
+.md-typeset .caption {
+  margin-top: -0.6em;
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--light);
+}
+
+/* ---------- Hero (home page) ---------- */
+
+.mrh-hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  margin: 0 0 2.5rem;
+  padding: 2.5rem;
+  border-radius: calc(var(--mrh-radius) * 1.5);
+  background:
+    radial-gradient(circle at 90% 10%, color-mix(in srgb, var(--md-accent-fg-color) 18%, transparent), transparent 45%),
+    linear-gradient(135deg, var(--mrh-surface), color-mix(in srgb, var(--md-primary-fg-color) 12%, var(--mrh-surface)));
+  border: 1px solid var(--mrh-border);
+}
+
+.md-typeset .mrh-hero h1 {
+  margin: 0 0 0.6rem;
+  font-size: 2.3rem;
+  line-height: 1.15;
+}
+
+.md-typeset .mrh-hero .mrh-lead {
+  font-size: 0.95rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.mrh-hero__logo img {
+  width: 100%;
+  max-width: 340px;
+  display: block;
+  margin: 0 auto;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+}
+
+/* Pill buttons */
+.md-typeset .md-button {
+  border-radius: 999px;
+  padding: 0.55em 1.4em;
+  margin: 0.3rem 0.3rem 0 0;
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.md-typeset .md-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 12%);
+}
+
+/* ---------- Key figures ---------- */
+
+.mrh-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 0 0 2.5rem;
+}
+
+.mrh-stat {
+  padding: 1rem 1.2rem;
+  border-radius: var(--mrh-radius);
+  background: var(--mrh-surface);
+  border: 1px solid var(--mrh-border);
+}
+
+.mrh-stat strong {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--md-primary-fg-color);
+}
+
+.mrh-stat span {
+  font-size: 0.75rem;
+  color: var(--md-default-fg-color--light);
+}
+
+/* ---------- Cards ---------- */
+
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid > .card {
+  border-radius: var(--mrh-radius);
+  border: 1px solid var(--mrh-border);
+  background: var(--md-default-bg-color);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.md-typeset .grid.cards > ul > li:hover,
+.md-typeset .grid > .card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--md-primary-fg-color) 45%, var(--mrh-border));
+  box-shadow: 0 12px 28px rgb(0 0 0 / 10%);
+}
+
+/* Research cards: photo on top, flush with the card edges */
+.md-typeset .grid.cards.mrh-areas > ul > li {
+  padding: 0 0 0.9rem;
+}
+
+.md-typeset .mrh-areas > ul > li > p,
+.md-typeset .mrh-areas > ul > li > hr {
+  margin-left: 1rem;
+  margin-right: 1rem;
+}
+
+.md-typeset .mrh-areas > ul > li > p:first-child {
+  margin: 0 0 0.8rem;
+}
+
+.md-typeset .mrh-areas img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.md-typeset .mrh-areas > ul > li > p:first-child a {
+  display: block;
+}
+
+/* ---------- Footer ---------- */
+
+.md-footer,
+.md-footer-meta {
+  background-color: var(--mrh-surface);
+  color: var(--md-default-fg-color--light);
+}
+
+.md-footer-meta {
+  border-top: 1px solid var(--mrh-border);
+}
+
+.md-footer__link,
+.md-footer-meta a,
+.md-social__link {
+  color: var(--md-default-fg-color--light);
+}
+
+/* ---------- Phones ---------- */
+
+@media screen and (max-width: 44.9375em) {
+  .mrh-hero {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+  }
+
+  .md-typeset .mrh-hero h1 {
+    font-size: 1.7rem;
+  }
+
+  .mrh-hero__logo {
+    order: -1;
+  }
+
+  .mrh-hero__logo img {
+    max-width: 220px;
+  }
+
+  .md-typeset .md-button {
+    display: block;
+    text-align: center;
+    margin: 0.5rem 0 0;
+  }
+
+  .mrh-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Icons in text cards (Research overview) */
+.md-typeset .grid.cards .lg {
+  height: 1.4em;
+  color: var(--md-primary-fg-color);
+  vertical-align: -0.3em;
+}

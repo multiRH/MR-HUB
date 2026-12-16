@@ -1,0 +1,44 @@
+# MR-HUB group data, used by `main.py` to find publications and to write the generated page sections.
+
+# Year the group started (shown on the home page).
+since: 2021
+
+# Core members. A work is added automatically when ALL members are among its authors on OpenAlex.
+# name_pattern: regular expression matching the name in author lists, to show it in bold.
+members:
+  - name: Fernando Arévalo
+    orcid: 0000-0001-8664-2626
+    name_pattern: 'F\.\s?Ar[eé]valo'
+  - name: Omar Otoniel Flores-Cortez
+    orcid: 0000-0003-1754-4090
+    name_pattern: 'O\.\s?(?:O\.\s?)?Flores-Cortez'
+  - name: Carlos Pocasangre
+    orcid: 0000-0002-7463-9873
+    name_pattern: 'C\.\s?(?:[A-Z]\.\s?)*(?:Pocasangre(?:\s+Jim[eé]nez)?|Jim[eé]nez)'
+
+# Research areas. key: used in publications.yaml (`areas:`); page: path under docs/.
+areas:
+  - key: volcanic_activity
+    title: Volcanic Activity
+    page: research/volcan.md
+  - key: air_quality
+    title: Air Quality
+    page: research/air_quality.md
+  - key: mangroves
+    title: Mangroves
+    page: research/mangroves.md
+  - key: thermic_heat
+    title: Thermic Heat
+    page: research/thermic.md
+  - key: urban_noise
+    title: Urban Noise
+    page: research/urban_noise.md
+  - key: water_quality
+    title: Water Quality
+    page: research/water_quality.md
+  - key: frequency_analysis
+    title: Frequency Analysis
+    page: research/frequency_analysis.md
+  - key: agriculture
+    title: Agriculture
+    page: research/agriculture.md

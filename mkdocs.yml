@@ -1,7 +1,16 @@
 site_name: Multi-Research-HUB
+site_url: https://multirh.github.io/MR-HUB/
+site_description: >-
+  MR-HUB is a research group from El Salvador that builds low-cost IoT sensing, data platforms and machine
+  learning for environmental monitoring: volcanic gases, air quality, noise, urban heat, water and ecosystems.
+repo_url: https://github.com/multiRH/MR-HUB
+repo_name: multiRH/MR-HUB
+copyright: Copyright &copy; 2021–2026 Multi-Research-HUB
+
 nav:
   - Home: index.md
   - Research:
+      - research/index.md
       - Agriculture: research/agriculture.md
       - Air Quality: research/air_quality.md
       - Frequency Analysis: research/frequency_analysis.md
@@ -11,47 +20,78 @@ nav:
       - Volcanic Activity: research/volcan.md
       - Water Quality: research/water_quality.md
 
-#  - Conferences: conferences_2025.md
   - Publications: publication_list.md
-#  - News: latest_2025.md
   - About: about.md
 
 theme:
   name: material
+  language: en
+  logo: mr_hub_logo.png
+  favicon: mr_hub_logo.png
+  font:
+    text: Inter
+    code: JetBrains Mono
   features:
     - navigation.tabs
     - navigation.tabs.sticky
-    - navigation.sections
-    - toc.follow
-    - toc.integrate
     - navigation.indexes
     - navigation.instant
     - navigation.instant.prefetch
     - navigation.instant.progress
+    - navigation.footer
     - navigation.top
-    - content.code.copy
-    - content.tabs.link
+    - toc.follow
     - search.suggest
     - search.highlight
-  language: en
-  logo: mr_hub_logo.png
-  favicon: mr_hub_logo.png
+    - content.tooltips
   icon:
-    repo: material/git
-    edit: material/pencil
-    view: material/eye
+    repo: fontawesome/brands/github
   palette:
     - scheme: default
       media: "(prefers-color-scheme: light)"
-      toggle:
-        icon: material/brightness-7
-        name: Switch to dark mode
       primary: custom
       accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
     - scheme: slate
       media: "(prefers-color-scheme: dark)"
-      toggle:
-        icon: material/brightness-3
-        name: Switch to light mode
       primary: custom
       accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+plugins:
+  - search
+  # Downloads Google Fonts at build time and serves them from the site, so visitors' browsers never contact
+  # Google (no cookie banner needed under GDPR). `main.py build --offline` (used by tests) turns it off.
+  - privacy:
+      enabled: !ENV [MKDOCS_PRIVACY, true]
+
+extra_css:
+  - stylesheets/extra.css
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/multiRH
+      name: MR-HUB on GitHub
+    - icon: material/book-open-page-variant-outline
+      link: https://multirh.github.io/MR-HUB/dev/
+      name: Developer documentation
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
