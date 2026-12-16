@@ -7,7 +7,7 @@ together with developer docs (readthedocs theme) under `/dev/`.
 
 ```bash
 uv sync
-uv run python main.py update | render [--check] | build [--offline]
+uv run python main.py update | render [--check] | images | build [--offline]
 uv run python -m pytest
 uv run pre-commit run --all-files
 ```
@@ -21,6 +21,8 @@ uv run pre-commit run --all-files
 - Tests run offline: OpenAlex is faked (`fetcher=` / `get=`), builds use `--offline` (env `MKDOCS_PRIVACY=false`
   disables the font-downloading privacy plugin).
 - Both sites build with `strict: true`; `site/` is the public site, `site/dev/` the developer docs.
+- Photos: keep each under 500 KB (a test checks); after adding one run `main.py images`. Home cards use
+  `images_index/thumbs/*.jpg` with `{ loading=lazy width=800 height=450 }`.
 - Theme colours and layout: `docs/stylesheets/extra.css` (teal `#0f766e`, lava accent `#c2410c`).
 - Material for MkDocs reaches end of life on 2027-05-05; Zensical (its successor) already builds this `mkdocs.yml`.
 - `.tmp/` holds local notes and is never committed.

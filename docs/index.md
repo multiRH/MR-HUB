@@ -43,49 +43,49 @@ water and ecosystems.</p>
 
 <div class="grid cards mrh-areas" markdown>
 
--   [![Volcano crater with a gas plume](images_index/volcano.jpg)](research/volcan.md)
+-   [![Lava rocks below a cloud-covered volcano](images_index/thumbs/volcano.jpg){ loading=lazy width=800 height=450 }](research/volcan.md)
 
     **[Volcanic Activity](research/volcan.md)**
 
     Wireless, real-time CO₂ monitoring of volcanic soils by upgrading the sensors already in the field.
 
--   [![City street under hazy air](images_index/AQ.jpg)](research/air_quality.md)
+-   [![Factory chimneys smoking at sunset](images_index/thumbs/AQ.jpg){ loading=lazy width=800 height=450 }](research/air_quality.md)
 
     **[Air Quality](research/air_quality.md)**
 
     Mobile and fixed IoT networks that map particulate matter and gases across San Salvador.
 
--   [![Mangrove roots in coastal water](images_index/mangrove.jpg)](research/mangroves.md)
+-   [![Mangrove roots in coastal water](images_index/thumbs/mangrove.jpg){ loading=lazy width=800 height=450 }](research/mangroves.md)
 
     **[Mangroves](research/mangroves.md)**
 
     Satellite imagery and NDVI to follow mangrove cover in the Jiquilisco Bay Ramsar site.
 
--   [![Thermal image of a landscape](images_index/thermal.jpg)](research/thermic.md)
+-   [![Steam rising from geothermal ground](images_index/thumbs/thermal.jpg){ loading=lazy width=800 height=450 }](research/thermic.md)
 
     **[Thermic Heat](research/thermic.md)**
 
     Land surface temperature from Landsat 8, for areas without weather stations.
 
--   [![Busy road traffic](images_index/noise.jpg)](research/urban_noise.md)
+-   [![Busy road traffic](images_index/thumbs/noise.jpg){ loading=lazy width=800 height=450 }](research/urban_noise.md)
 
     **[Urban Noise](research/urban_noise.md)**
 
     Portable sensor nodes that turn street-level sound into live noise maps.
 
--   [![Clear water surface](images_index/water.jpg)](research/water_quality.md)
+-   [![Lake shore with reeds](images_index/thumbs/water.jpg){ loading=lazy width=800 height=450 }](research/water_quality.md)
 
     **[Water Quality](research/water_quality.md)**
 
     Real-time pH, dissolved oxygen and temperature monitoring for fish farming.
 
--   [![High-voltage power lines](images_index/FREQ.jpg)](research/frequency_analysis.md)
+-   [![High-voltage power lines](images_index/thumbs/FREQ.jpg){ loading=lazy width=800 height=450 }](research/frequency_analysis.md)
 
     **[Frequency Analysis](research/frequency_analysis.md)**
 
     How stable is El Salvador's electrical grid? Frequency data from SCADA and FNET/GridEye.
 
--   [![Cocoa pods on a tree](images_index/cacao.png)](research/agriculture.md)
+-   [![Cocoa pods on a tree](images_index/thumbs/cacao.jpg){ loading=lazy width=800 height=450 }](research/agriculture.md)
 
     **[Agriculture](research/agriculture.md)**
 

@@ -4,8 +4,8 @@ Mangroves are vital coastal ecosystems that support biodiversity, protect shorel
 
 A temporal analysis of the Jiquilisco Bay Ramsar Site in El Salvador demonstrates how satellite data, NDVI, QGIS, and Python can be combined to assess mangrove dynamics between 2017 and 2024. The observed fluctuations in mangrove cover highlight the potential impacts of climate variability and human activities and emphasize the importance of continuous environmental monitoring for mangrove conservation, sustainable land management, and informed decision-making.
 
-![mangrove.jpg](../images_index/mangrove.jpg)
-Art by Pixabay. Photo from organizatuempresa.
+![Mangrove roots in coastal water](../images_index/mangrove.jpg){ loading=lazy }
+Photo: organizatuempresa / Pixabay
 
 ## Publications
 

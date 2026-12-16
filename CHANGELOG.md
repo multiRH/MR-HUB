@@ -5,6 +5,25 @@ All notable changes to the website and its tooling are listed here, newest first
 
 ## [Unreleased]
 
+### Mobile optimization (`redesign` branch)
+
+#### Added
+
+- `main.py images` (`src/mr_hub/website/images.py`): resizes photos to at most 1400 px, converts PNG photos to JPEG
+  and writes 800 × 450 thumbnails for the home page cards; running it again changes nothing.
+- Tests for the image command, a size limit on committed photos (500 KB) and a check that the home cards use lazy
+  thumbnails (59 tests).
+
+#### Changed
+
+- Photos 5.5 MB → 1.9 MB (`cacao.png` 2.5 MB → `cacao.jpg` 99 KB); the home page on a phone loads 1.1 MB instead of
+  6 MB and is 40% shorter.
+- Images load lazily, with fixed proportions so the text does not jump while they load.
+- Phone layout (below 720 px): compact hero with all buttons on the first screen, research cards with the thumbnail
+  beside the text, smaller headings and figures, solid header that also colours the browser bar, no hover effects on
+  touch screens, long links wrap.
+- Descriptive alt text on the research-page photos, and credits written as "Photo: name / Pixabay".
+
 ### Redesign and development repository (`redesign` branch)
 
 #### Added
