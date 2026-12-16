@@ -5,7 +5,7 @@ All notable changes to the website and its tooling are listed here, newest first
 
 ## [Unreleased]
 
-### Spanish version of the site, translated on demand with a language model (`feature/spanish`)
+### Spanish version of the site, translated on demand with a language model ([#6](https://github.com/multiRH/MR-HUB/pull/6))
 
 #### Added
 
