@@ -80,7 +80,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and the [CHANGELOG](CHANGELOG.md).
 
 ## Team
 
-Fernando Arévalo, Omar Otoniel Flores-Cortez and Carlos Pocasangre, with many student co-authors.
+Fernando Arévalo, Omar Otoniel Flores-Cortez and Carlos Pocasangre, together with many researchers.
 
 ## License
 

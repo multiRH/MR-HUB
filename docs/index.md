@@ -34,7 +34,7 @@ water and ecosystems.</p>
 <div class="mrh-stats" markdown>
 <div class="mrh-stat"><strong>8</strong><span>research areas</span></div>
 <div class="mrh-stat"><strong>29</strong><span>publications</span></div>
-<div class="mrh-stat"><strong>3</strong><span>core members, many student co-authors</span></div>
+<div class="mrh-stat"><strong>3</strong><span>core members, many researchers</span></div>
 <div class="mrh-stat"><strong>2021</strong><span>working together since</span></div>
 </div>
 <!-- END generated:stats -->
