@@ -35,16 +35,32 @@ def test_replace_block_needs_exactly_one_pair(text: str) -> None:
         replace_block(text, "x", "new")
 
 
-def test_publication_page_groups_by_kind(publications, group) -> None:
+def test_publication_page_has_year_and_type_tabs(publications, group) -> None:
     page = render_publication_page(publications, group)
-    assert "3 publications" in page
-    assert page.index("## Journals") < page.index("## Chapters") < page.index("## Proceedings")
-    assert "**A. Lopez**" in page
+    assert "3 publications" in page and "**A. Lopez**" in page
+    by_year, by_type = page.split('=== "By year"')[1].split('=== "By type"')
+    assert by_year.index(">2025 <span>1</span></h3>") < by_year.index(">2022 <span>") < by_year.index("10.1/old")
+    assert by_type.index(">Journals <span>") < by_type.index(">Chapters <span>") < by_type.index(">Proceedings <span>")
+    entries = [line for line in by_type.splitlines() if line.strip() and "<h3" not in line]
+    assert all(line.startswith("    ") for line in entries)  # tab content must be indented
+    assert by_year.count("[doi:") == by_type.count("[doi:") == 3
 
 
 def test_publication_page_skips_empty_kinds(group) -> None:
     page = render_publication_page([make_publication()], group)
-    assert "## Journals" in page and "## Chapters" not in page
+    assert ">Journals <span>1</span>" in page and "Chapters" not in page
+
+
+def test_year_chart(publications, group) -> None:
+    from mr_hub.website.sections import render_year_chart
+
+    chart = render_year_chart(publications, group.since)
+    assert chart.startswith('<figure class="mrh-chart">') and "\n\n" not in chart.split("</figure>")[0]
+    assert "Publications per year. 2020: 0, 2021: 0, 2022: 1" in chart  # from the founding year, empty years shown
+    assert chart.count('class="mrh-chart__bar"') == len({p.year for p in publications})
+    assert "<title>2025: 1 publication</title>" in chart
+    assert "| 2025 | 1 |" in chart  # table view
+    assert render_year_chart([], 2020) == ""
 
 
 def test_area_block(publications, group) -> None:
