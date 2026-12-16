@@ -19,6 +19,10 @@ github.com, and the site updates itself a few minutes after a change reaches `ma
 4. Choose **Create a new branch … and start a pull request**. A colleague reviews it; after merging, the site is
    updated automatically.
 
+The Spanish version of a page is the file with `.es` before `.md` (e.g. `docs/about.es.md`). Fix a Spanish
+wording there directly. After changing an English page, run **Actions → Translate the site into Spanish → Run
+workflow**: it translates the changed pages and opens a pull request (see [Spanish version](translation.md)).
+
 Pages are written in [Markdown](https://www.markdownguide.org/basic-syntax/): `#` for headings, `**bold**`,
 `[link text](https://…)`, `![description](image.jpg)` for images.
 

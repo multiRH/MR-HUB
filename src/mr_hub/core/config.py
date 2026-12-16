@@ -17,6 +17,7 @@ CROSSREF_WORKS_URL = "https://api.crossref.org/works"
 OPENROUTER_URL = "https://openrouter.ai/api/v1"
 SITE_URL = "https://multirh.github.io/MR-HUB/"
 DEFAULT_SUMMARY_MODEL = "anthropic/claude-sonnet-5.5"
+DEFAULT_TRANSLATE_MODEL = "anthropic/claude-sonnet-5.5"
 
 
 @dataclass(frozen=True)
@@ -30,6 +31,7 @@ class Settings:
         timeout: Seconds to wait for each OpenAlex or Crossref request.
         openrouter_api_key: Key for the language model (``OPENROUTER_API_KEY``); never shown or written anywhere.
         summary_model: OpenRouter model that writes the research-area texts (``MRHUB_SUMMARY_MODEL``).
+        translate_model: OpenRouter model that translates the site (``MRHUB_TRANSLATE_MODEL``).
     """
 
     root: Path
@@ -37,6 +39,7 @@ class Settings:
     timeout: float = 30.0
     openrouter_api_key: str | None = field(default=None, repr=False)
     summary_model: str = DEFAULT_SUMMARY_MODEL
+    translate_model: str = DEFAULT_TRANSLATE_MODEL
 
     @property
     def content_dir(self) -> Path:
@@ -57,6 +60,10 @@ class Settings:
     def abstracts_file(self) -> Path:
         """Abstracts and keywords by DOI, for sorting publications and area texts (``content/abstracts.yaml``)."""
         return self.content_dir / "abstracts.yaml"
+
+    def group_translation_file(self, language: str) -> Path:
+        """Translated area titles and descriptions (``content/group.<language>.yaml``)."""
+        return self.content_dir / f"group.{language}.yaml"
 
     @property
     def prompts_dir(self) -> Path:
@@ -97,4 +104,5 @@ def load_settings(root: Path | str | None = None) -> Settings:
         openalex_mailto=os.environ.get("OPENALEX_MAILTO") or None,
         openrouter_api_key=os.environ.get("OPENROUTER_API_KEY") or None,
         summary_model=os.environ.get("MRHUB_SUMMARY_MODEL") or DEFAULT_SUMMARY_MODEL,
+        translate_model=os.environ.get("MRHUB_TRANSLATE_MODEL") or DEFAULT_TRANSLATE_MODEL,
     )

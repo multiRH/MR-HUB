@@ -1,0 +1,30 @@
+# Análisis de frecuencia en la red eléctrica
+
+<!-- BEGIN generated:summary -->
+<!-- Written by `main.py summarize` on 2026-12-16 with anthropic/claude-sonnet-5.5 from 4 publications (4 with abstract). Edit freely; running summarize again replaces this text. -->
+
+Una red eléctrica es estable solo cuando su frecuencia se mantiene cercana a su valor nominal, y la red de El Salvador opera a 60 Hz. Forma parte de un sistema eléctrico regional interconectado con México, por lo que una pérdida de generación o de carga en otro lugar puede perturbar la frecuencia aquí. A pesar de ello, el monitoreo y el análisis sistemáticos de la frecuencia y de los eventos de perturbación han sido limitados en el país. Sostenemos que se necesita un programa de este tipo para poder anticipar los problemas en lugar de solo corregirlos, y para que pueda mejorar la calidad y la confiabilidad del suministro eléctrico regional.
+
+Combinamos estadística descriptiva, análisis de eventos y aprendizaje automático. Comparamos datos de frecuencia del sistema SCADA de la Unidad de Transacciones, el operador del mercado salvadoreño, con mediciones de un Frequency Disturbance Recorder que la Universidad de El Salvador aporta al proyecto internacional FNET/GridEye. Estudiamos la distribución de las desviaciones y el momento en que ocurren las perturbaciones, y utilizamos los informes públicos de pérdidas de generación y de carga del Operador Regional para rastrear su origen. También correlacionamos el número de perturbaciones con la temperatura. Finalmente, entrenamos una red Long Short-Term Memory para pronosticar la frecuencia, mediante remuestreo y normalización.
+
+Instalamos un Frequency Disturbance Recorder en El Salvador como parte de FNET/GridEye y lo validamos con las mediciones SCADA del operador. Nuestro análisis abarca registros de frecuencia de alta resolución de septiembre de 2022 a junio de 2023, ampliados al período de 2022 a 2023 para el análisis de eventos. Examinamos las perturbaciones junto con las pérdidas regionales de generación y de carga, incluidas las vinculadas a la interconexión con México. Para el estudio de la temperatura, comparamos febrero, marzo y abril de 2022, 2023 y 2024 con datos meteorológicos de Tapachula, México. Implementamos el modelo de pronóstico LSTM con los datos del registrador.
+
+El registrador coincidió con el sistema SCADA, por lo que es una herramienta de monitoreo confiable. La frecuencia promedia casi 60 Hz, típicamente entre 59.93 y 60.07 Hz, con una desviación estándar de aproximadamente 0.025 Hz. Las perturbaciones se concentran en los domingos y a primeras horas de la tarde. El vínculo con la temperatura fue débil: solo uno de nueve casos mostró una correlación, y esta fue de moderada a fuerte. El LSTM alcanzó un MSE de 0.01 y un R2 de 0.8375 con resolución de 6 segundos, pero tuvo dificultades con los datos horarios. Estos resultados respaldan el monitoreo continuo y el pronóstico de la frecuencia a corto plazo.
+<!-- END generated:summary -->
+
+![Líneas eléctricas de alta tensión](../images_index/FREQ.jpg){ loading=lazy }
+Foto: Vladimir Fill / Pixabay
+
+## Publicaciones
+
+<!-- BEGIN generated:publications -->
+**C. O. P. Jiménez**, **O. O. Flores-Cortez**, **F. Arévalo**, J. Lúe, C. Arce, M. Arrieta, J. Ramos, W. Meléndez, and J. Ramos (2025). [Application of Long Short-Term Memory Networks to Predict Electrical Frequency in El Salvador](https://www.researchgate.net/publication/401005529_Application_of_Long_Short-Term_Memory_Networks_to_Predict_Electrical_Frequency_in_El_Salvador). 2025 IEEE International Conference on Machine Learning and Applied Network Technologies (ICMLANT), San Salvador, El Salvador, 2025, pp. 1-6. [doi: 10.1109/ICMLANT68509.2025.11394737](https://doi.org/10.1109/ICMLANT68509.2025.11394737)
+
+M. d. J. P. Hernández, B. Larin, **C. O. P. Jiménez**, **O. O. Flores-Cortez**, **F. Arévalo**, M. Arrieta, M. Ramos, W. Meléndez, and J. Ramos (2025). [Correlation analysis of temperature and frequency disturbance events focusing on peak hours and weather season between El Salvador and Mexico: A case study from 2022 to 2024](https://www.researchgate.net/publication/397634124_Correlation_analysis_of_temperature_and_frequency_disturbance_events_focusing_on_peak_hours_and_weather_season_between_El_Salvador_and_Mexico_A_case_study_from_2022_to_2024). 2025 IEEE Central America and Panama Student Conference (CONESCAPAN), Tegucigalpa, Honduras, 2025, pp. 1-6. [doi: 10.1109/CONESCAPAN67936.2025.11229582](https://doi.org/10.1109/CONESCAPAN67936.2025.11229582)
+
+J. G. Lúe González, C. A. Arce Aráuz, **C. O. Pocasangre**, **O. O. Flores-Cortez**, **F. Arévalo**, M. R. Arrieta Paternina, J. M. Ramos Guerrero, W. D. Meléndez Valle, and J. R. Ramos López (2024). [Analysis of Frequency in El Salvador’s Power Grid: Understanding the period of 2022 to 2023](https://www.researchgate.net/publication/390221656_Analysis_of_Frequency_in_El_Salvador's_Power_Grid_Understanding_the_period_of_2022_to_2023). 2024 IEEE 42nd Central America and Panama Convention (CONCAPAN XLII), San Jose, Costa Rica, 2024, pp. 1-6. [doi: 10.1109/CONCAPAN63470.2024.10933888](https://doi.org/10.1109/CONCAPAN63470.2024.10933888)
+
+J. G. González, C. A. Arauz, **C. Pocasangre**, **O. O. Flores-Cortez**, **F. Arévalo**, M. R. Paternina, J. M. Guerrero, W. D. Valle, and J. R. Ramos (2024). [Descriptive Analysis of Frequency on the Electrical Grid in El Salvador. A Preliminary Approach from September 2022 to June 2023](https://doi.org/10.1109/CONESCAPAN62181.2024.10891093). 2024 IEEE Central America and Panama Student Conference (CONESCAPAN), Panama, Panama, 2024, pp. 1-6. [doi: 10.1109/CONESCAPAN62181.2024.10891093](https://doi.org/10.1109/CONESCAPAN62181.2024.10891093)
+<!-- END generated:publications -->
+
+<!-- Translated by `main.py translate` from research/frequency_analysis.md (source 9e1c5507) on 2026-12-16 with anthropic/claude-sonnet-5.5. Corrections can be made here; translate rewrites this page only when the English page changes. -->

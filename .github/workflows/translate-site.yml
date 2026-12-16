@@ -1,0 +1,49 @@
+name: Translate the site into Spanish
+
+# On demand only (Actions -> Translate the site into Spanish -> Run workflow): translates the pages whose English
+# text changed since their last translation (or all pages) with a language model, then opens a pull request so a
+# person reviews the Spanish before it is published. Publication titles are never translated. Needs the secret
+# OPENROUTER_API_KEY.
+
+on:
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: "Pages under docs/ separated by spaces (e.g. about.md research/volcan.md); empty = changed pages"
+        required: false
+        default: ""
+      all:
+        description: "Translate every page again, also unchanged ones"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2  # only full version tags exist
+      - run: uv sync --locked
+      - name: Translate
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          PAGES: ${{ inputs.pages }}
+          ALL: ${{ inputs.all }}
+        run: |
+          args=()
+          for page in $PAGES; do args+=(--page "$page"); done
+          if [ "$ALL" = "true" ]; then args+=(--all); fi
+          uv run python main.py translate "${args[@]}" --report "$RUNNER_TEMP/report.md"
+      - name: Open a pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: automation/translation
+          delete-branch: true
+          commit-message: Update the Spanish translation
+          title: Update the Spanish translation
+          body-path: ${{ runner.temp }}/report.md
+          labels: content

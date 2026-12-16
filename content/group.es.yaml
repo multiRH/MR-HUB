@@ -1,0 +1,37 @@
+# Spanish area titles, descriptions and photo descriptions, written by `main.py translate` (language model).
+# Correct them by hand if needed; `translate` rewrites them only when the English areas change.
+source: 314d4027
+note: translated on 2026-12-16 with anthropic/claude-sonnet-5.5
+areas:
+  volcanic_activity:
+    title: Actividad volcánica
+    description: Monitoreo inalámbrico y en tiempo real de CO₂ en suelos y gases volcánicos, mediante la mejora de los sensores que ya están instalados en el campo.
+    image_alt: Rocas de lava al pie de un volcán cubierto de nubes
+  air_quality:
+    title: Calidad del aire
+    description: Redes IoT móviles y fijas que mapean el material particulado y los gases en San Salvador.
+    image_alt: Chimeneas de fábricas que emiten humo al atardecer
+  mangroves:
+    title: Manglares
+    description: Imágenes satelitales y NDVI para dar seguimiento a la cobertura de manglares en humedales costeros, como el sitio Ramsar de la Bahía de Jiquilisco.
+    image_alt: Raíces de manglar en aguas costeras
+  thermic_heat:
+    title: Calor térmico
+    description: Temperatura de la superficie terrestre y flujo de calor geotérmico a partir de imágenes satelitales, para zonas sin estaciones meteorológicas.
+    image_alt: Vapor que se eleva de un suelo geotérmico
+  urban_noise:
+    title: Ruido urbano
+    description: Nodos sensores portátiles que convierten el sonido a nivel de calle en mapas de ruido en tiempo real.
+    image_alt: Tráfico intenso en una carretera
+  water_quality:
+    title: Calidad del agua
+    description: Monitoreo en tiempo real del pH, el oxígeno disuelto y la temperatura para la piscicultura y la acuicultura.
+    image_alt: Orilla de un lago con juncos
+  frequency_analysis:
+    title: Análisis de frecuencia
+    description: ¿Qué tan estable es la red eléctrica de El Salvador? Datos de frecuencia de SCADA y FNET/GridEye, y su predicción.
+    image_alt: Líneas eléctricas de alta tensión
+  agriculture:
+    title: Agricultura
+    description: IoT para nutrientes del suelo, fermentación de cacao, granjas avícolas y datos meteorológicos en pequeñas fincas.
+    image_alt: Mazorcas de cacao en un árbol

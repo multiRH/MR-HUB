@@ -10,6 +10,8 @@ Commands:
   publication; areas are only added, never removed; ``--check``: compare the rules with the areas set by hand).
 - ``summarize``: write the introduction of research-area pages from their abstracts with a language model (on demand,
   needs ``OPENROUTER_API_KEY``).
+- ``translate``: translate the pages into Spanish with a language model (on demand, needs ``OPENROUTER_API_KEY``);
+  only pages whose English changed, or ``--all``, or the ``--page`` given; then ``render``.
 - ``render``: write the generated sections (publication lists, area cards, home figures and latest papers).
   ``--check`` only reports out-of-date pages and fails if there are any.
 - ``build``: build the public site and the developer docs in strict mode.
@@ -36,6 +38,15 @@ from mr_hub.data.store import ContentError, check_areas, load_group, load_public
 from mr_hub.data.web import LandingPages
 from mr_hub.publications.update import merge
 from mr_hub.research import classify, summarize
+from mr_hub.translation import pages as translation
+from mr_hub.website.i18n import (
+    DEFAULT_LANGUAGE,
+    LANGUAGES,
+    load_area_translations,
+    localized_path,
+    save_area_translations,
+    stored_source,
+)
 from mr_hub.website.sections import MarkerError, outdated, render_pages, write_pages, write_summary
 
 Fetcher = Callable[[Settings, list[str]], list[Publication]]
@@ -63,12 +74,21 @@ def _log_usage(settings: Settings, tracker: UsageTracker) -> str:
     return tracker.summary() + "\n"
 
 
+def _translations(settings: Settings) -> dict[str, dict[str, dict[str, str]]]:
+    """Translated area fields of every other language (``content/group.<lang>.yaml``)."""
+    return {
+        language: load_area_translations(settings.group_translation_file(language))
+        for language in LANGUAGES
+        if language != DEFAULT_LANGUAGE
+    }
+
+
 def cmd_render(settings: Settings, *, check: bool = False) -> int:
     """Write (or with ``check``, verify) the generated page sections. Returns the exit code."""
     group = load_group(settings.group_file)
     publications = load_publications(settings.publications_file)
     check_areas(publications, group)
-    pages = render_pages(settings.docs_dir, publications, group)
+    pages = render_pages(settings.docs_dir, publications, group, _translations(settings))
     if check:
         stale = outdated(pages)
         if stale:
@@ -224,6 +244,84 @@ def cmd_summarize(
     return 1 if failures == len(areas) else 0
 
 
+def cmd_translate(
+    settings: Settings,
+    *,
+    language: str = "es",
+    pages: list[str] | None = None,
+    force: bool = False,
+    report_file: Path | None = None,
+    model_factory: ModelFactory = make_chat_model,
+) -> int:
+    """Translate the pages (and area names) whose English changed, then re-render. Returns the exit code."""
+    docs = settings.docs_dir
+    sources = {path.relative_to(docs).as_posix(): path for path in translation.source_pages(docs)}
+    unknown = sorted(set(pages or []) - set(sources))
+    if unknown:
+        print(f"Unknown page(s): {', '.join(unknown)}. Pages: {', '.join(sources)}", file=sys.stderr)
+        return 1
+    chosen = {name: path for name, path in sources.items() if not pages or name in pages}
+    prepared = {
+        name: (translation.prepare(path.read_text(encoding="utf-8")), docs / localized_path(name, language))
+        for name, path in chosen.items()
+    }
+    todo = translation.pending(prepared, force=force or bool(pages))
+    group = load_group(settings.group_file)
+    areas_file = settings.group_translation_file(language)
+    areas_hash = translation.source_hash(translation.areas_source(group))
+    areas_todo = force or stored_source(areas_file) != areas_hash
+    if not todo and not areas_todo:
+        _finish(f"**Translation ({language}):** every page is up to date\n", report_file)
+        return cmd_render(settings)
+    try:
+        model = model_factory(settings, settings.translate_model)
+        page_prompt = load_prompt(settings.prompts_dir, translation.PAGE_PROMPT)
+        areas_prompt = load_prompt(settings.prompts_dir, translation.AREAS_PROMPT)
+    except (LLMError, PromptError) as error:
+        print(f"Nothing translated: {error}", file=sys.stderr)
+        return 1
+
+    tracker = UsageTracker()
+    written: list[str] = []
+    failed: list[tuple[str, str]] = []
+    for name in todo:
+        text, target = prepared[name]
+        try:
+            translated = translation.translate_text(
+                text, language=language, model=model, prompt=page_prompt, tracker=tracker
+            )
+        except LLMError as error:
+            failed.append((name, str(error)))
+            continue
+        digest = translation.source_hash(text)
+        target.write_text(
+            translation.with_note(
+                translated, source=name, digest=digest, model=settings.translate_model, on=date.today()
+            ),
+            encoding="utf-8",
+            newline="\n",
+        )
+        written.append(name)
+    areas_status = "up to date"
+    if areas_todo:
+        try:
+            areas = translation.translate_areas(
+                group, language=language, model=model, prompt=areas_prompt, tracker=tracker
+            )
+            note = f"translated on {date.today().isoformat()} with {settings.translate_model}"
+            save_area_translations(areas_file, areas, source=areas_hash, note=note)
+            areas_status = f"translated ({areas_file.relative_to(settings.root).as_posix()})"
+        except LLMError as error:
+            areas_status = f"not translated ({error})"
+            failed.append(("area names", str(error)))
+    report = translation.TranslateReport(
+        language, written, [n for n in prepared if n not in todo], [f for f in failed], areas_status
+    )
+    _finish(report.to_markdown() + "\n" + _log_usage(settings, tracker), report_file)
+    rendered = cmd_render(settings)
+    return 1 if failed and not written else rendered
+
+
 def cmd_build(settings: Settings, *, offline: bool = False) -> int:
     """Build both sites. Returns the exit code."""
     from mr_hub.website.build import build_sites  # MkDocs is only needed for this command
@@ -272,6 +370,11 @@ def build_parser() -> argparse.ArgumentParser:
     summarize_cmd.add_argument("--area", action="append", default=None, help="area key (repeatable; default: all)")
     summarize_cmd.add_argument("--report", type=Path, default=None, help=report_help)
 
+    translate_cmd = commands.add_parser("translate", help="translate the pages into Spanish with a language model")
+    translate_cmd.add_argument("--page", action="append", default=None, help="page under docs/ (repeatable)")
+    translate_cmd.add_argument("--all", action="store_true", help="translate every page, also unchanged ones")
+    translate_cmd.add_argument("--report", type=Path, default=None, help=report_help)
+
     render = commands.add_parser("render", help="write the generated page sections")
     render.add_argument("--check", action="store_true", help="fail if a generated page is out of date")
 
@@ -296,6 +399,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 return cmd_classify(settings, check_all=args.all, check=args.check, report_file=args.report)
             case "summarize":
                 return cmd_summarize(settings, area_keys=args.area, report_file=args.report)
+            case "translate":
+                return cmd_translate(settings, pages=args.page, force=args.all, report_file=args.report)
             case "render":
                 return cmd_render(settings, check=args.check)
             case "images":

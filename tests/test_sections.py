@@ -133,8 +133,9 @@ def _site(tmp_path: Path) -> Path:
 def test_render_write_and_check(tmp_path: Path, publications, group) -> None:
     docs = _site(tmp_path)
     pages = render_pages(docs, publications, group)
-    assert len(outdated(pages)) == 5
-    assert len(write_pages(pages)) == 5
+    assert len(outdated(pages)) == 6  # 5 English pages and the Spanish publication list
+    assert len(write_pages(pages)) == 6
+    assert "# Publicaciones" in (docs / "publication_list.es.md").read_text(encoding="utf-8")
     assert outdated(render_pages(docs, publications, group)) == []
     assert "10.1/new" in (docs / "research" / "water.md").read_text(encoding="utf-8")
 
@@ -147,10 +148,13 @@ def test_render_names_page_without_markers(tmp_path: Path, publications, group) 
 
 
 def test_committed_pages_are_up_to_date() -> None:
-    """The pages in docs/ match content/publications.yaml (else run `main.py render`)."""
+    """The pages in docs/ (both languages) match the content files (else run `main.py render`)."""
+    from mr_hub.website.i18n import load_area_translations
+
     group = load_group(REPO_ROOT / "content" / "group.yaml")
     publications = load_publications(REPO_ROOT / "content" / "publications.yaml")
-    assert outdated(render_pages(REPO_ROOT / "docs", publications, group)) == []
+    translations = {"es": load_area_translations(REPO_ROOT / "content" / "group.es.yaml")}
+    assert outdated(render_pages(REPO_ROOT / "docs", publications, group, translations)) == []
 
 
 def test_area_cards(group) -> None:

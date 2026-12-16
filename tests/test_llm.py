@@ -111,7 +111,12 @@ def test_usage_without_any_cost() -> None:
 
 
 def test_prompt_files_match_the_code() -> None:
-    assert sorted(path.stem for path in (REPO_ROOT / "prompts").glob("*.md")) == [summarize.PROMPT_NAME]
+    # every prompt file is used; the translation prompts are checked in test_translation.py
+    assert sorted(path.stem for path in (REPO_ROOT / "prompts").glob("*.md")) == [
+        summarize.PROMPT_NAME,
+        "translate_areas",
+        "translate_page",
+    ]
     prompt = load_prompt(REPO_ROOT / "prompts", summarize.PROMPT_NAME)
     assert set(prompt.input_variables) == summarize.PROMPT_VARIABLES
     system = prompt.messages[0].prompt.template

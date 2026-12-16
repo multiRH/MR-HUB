@@ -8,6 +8,7 @@ flowchart LR
     RULES -->|classify: areas| PUB
     ABS --> LLM{{OpenRouter LLM<br>on demand}}
     LLM -->|summarize: area texts| PAGES
+    LLM -->|translate: Spanish pages| PAGES
     GROUP[content/group.yaml] --> RENDER
     PUB --> RENDER[main.py render]
     RENDER --> PAGES[docs/*.md<br>generated sections]
@@ -38,21 +39,24 @@ src/mr_hub/
   publications/formatting.py  Markdown references, member names in bold
   research/classify.py      sorting publications into research areas (keyword rules)
   research/summarize.py     writing the research-area texts (language model)
-  website/sections.py       generated page sections between markers
+  translation/pages.py      translating pages and area names into Spanish (language model)
+  website/sections.py       generated page sections between markers, in each language
+  website/i18n.py           languages: labels of the generated sections, translated area names
   website/cache_busting.py  MkDocs hook: ?v=<content hash> on the site's CSS and JS
   website/build.py          building both sites with MkDocs
   website/images.py         photo resizing and card thumbnails
 content/
   group.yaml                members (ORCID), research areas, founding year
+  group.es.yaml             Spanish area titles and descriptions (written by translate)
   publications.yaml         all publications
   abstracts.yaml            abstracts by DOI, with their source
 prompts/                    prompts for the language model (system + human)
-docs/                       public website (MkDocs, Material theme), stylesheets/extra.css,
+docs/                       public website (MkDocs, Material theme); <page>.es.md = Spanish; stylesheets/extra.css,
                             javascripts/publications.js (type filter, Plotly chart; vendor/ = Plotly)
 devdocs/                    these developer docs (MkDocs, readthedocs theme)
 tests/                      pytest, no network needed
 mkdocs.yml, mkdocs.dev.yml  site configurations
-.github/workflows/          ci.yml, pages.yml, update-content.yml, summarize-areas.yml
+.github/workflows/          ci.yml, pages.yml, update-content.yml, summarize-areas.yml, translate-site.yml
 ```
 
 ## Design choices

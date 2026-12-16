@@ -28,11 +28,12 @@ Copy `.env.example` to `.env` (ignored by git) to set:
 
 | Variable | Purpose |
 |---|---|
-| `OPENROUTER_API_KEY` | Key for the language model ([OpenRouter](https://openrouter.ai/keys)); needed only by `summarize` (area texts). |
+| `OPENROUTER_API_KEY` | Key for the language model ([OpenRouter](https://openrouter.ai/keys)); needed only by `summarize` (area texts) and `translate` (Spanish version). |
 | `MRHUB_SUMMARY_MODEL` | Optional OpenRouter model id for the area texts (default: `anthropic/claude-sonnet-5.5`). |
+| `MRHUB_TRANSLATE_MODEL` | Optional OpenRouter model id for the Spanish translation (default: `anthropic/claude-sonnet-5.5`). |
 | `OPENALEX_MAILTO` | Contact e-mail sent to OpenAlex to use its faster "polite pool". Optional; never written to any file. |
 
 `main.py` reads `.env` from the repository root; variables already set in the environment win. For GitHub Actions,
-add `OPENROUTER_API_KEY` (only for the *Write research-area texts* workflow) and optionally `OPENALEX_MAILTO` under
+add `OPENROUTER_API_KEY` (only for the *Write research-area texts* and *Translate the site into Spanish* workflows) and optionally `OPENALEX_MAILTO` under
 **Settings → Secrets and variables → Actions**.
 `.env` is ignored by git: never commit it.

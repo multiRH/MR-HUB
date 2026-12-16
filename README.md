@@ -38,6 +38,7 @@ uv run mkdocs serve                       # preview the website at http://127.0.
 uv run python main.py update              # add new publications from OpenAlex, re-render the pages
 uv run python main.py classify            # sort publications into research areas (keyword rules; --check to test them)
 uv run python main.py summarize           # rewrite the research-area texts (LLM, needs OPENROUTER_API_KEY)
+uv run python main.py translate           # translate changed pages into Spanish (LLM, needs OPENROUTER_API_KEY)
 uv run python main.py render              # re-render the generated sections after editing content/
 uv run python main.py images              # shrink photos, write card thumbnails
 uv run python main.py build               # strict build: website -> site/, developer docs -> site/dev/
@@ -56,6 +57,8 @@ uv run python -m pytest                   # tests (no network needed)
   It runs monthly and on demand in GitHub Actions and opens a pull request.
 - `main.py summarize` writes each research area's introduction (motivation, methods, implementation, results) from
   the abstracts, on demand, as a pull request for review.
+- The site is also in Spanish (`/es/`, language switch in the header). `main.py translate` translates the pages
+  whose English changed with a language model, on demand; publication titles stay as published.
 - Every push to `main` builds the website and the developer docs and publishes both on GitHub Pages.
 
 ## Structure
