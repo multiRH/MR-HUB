@@ -20,8 +20,8 @@ github.com, and the site updates itself a few minutes after a change reaches `ma
    updated automatically.
 
 The Spanish version of a page is the file with `.es` before `.md` (e.g. `docs/about.es.md`). Fix a Spanish
-wording there directly. After changing an English page, run **Actions → Translate the site into Spanish → Run
-workflow**: it translates the changed pages and opens a pull request (see [Spanish version](translation.md)).
+wording there directly. After changing an English page, run **Actions → Update the site texts → Run workflow**: it
+updates the area texts, translates the changed pages and opens a pull request (see [Spanish version](translation.md)).
 
 Pages are written in [Markdown](https://www.markdownguide.org/basic-syntax/): `#` for headings, `**bold**`,
 `[link text](https://…)`, `![description](image.jpg)` for images.

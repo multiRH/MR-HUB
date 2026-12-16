@@ -18,7 +18,10 @@ All notable changes to the website and its tooling are listed here, newest first
   publication titles and references stay as published. A translation is accepted only if it keeps the page's
   markers, links, attribute lists, icons, headings and front matter (one retry). Prompts:
   `prompts/translate_page.md`, `prompts/translate_areas.md`; model setting `MRHUB_TRANSLATE_MODEL`.
-- Workflow *Translate the site into Spanish* (`translate-site.yml`, on demand), which opens a pull request.
+- `main.py texts [--area KEY]`: the on-demand text update as one operation: area introductions (`summarize`), then
+  the Spanish version of every page whose English changed (`translate`), then `render`, with one report and one
+  cost line. `summarize` and `translate` remain for single steps.
+- Workflow *Update the site texts* (`update-texts.yml`, on demand) runs `texts` and opens a pull request.
 - `render` writes the generated sections of the Spanish pages and `docs/publication_list.es.md` with Spanish labels
   (`src/mr_hub/website/i18n.py`).
 - First translation of all 11 pages and the 8 area names.
@@ -26,6 +29,7 @@ All notable changes to the website and its tooling are listed here, newest first
 
 #### Changed
 
+- The workflow *Write research-area texts* (`summarize-areas.yml`) is replaced by *Update the site texts*.
 - Material's instant navigation is off: with it, the language switch would link to the first page loaded instead of
   the current one.
 

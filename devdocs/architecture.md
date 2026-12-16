@@ -7,8 +7,7 @@ flowchart LR
     ABS --> RULES[keyword rules<br>group.yaml]
     RULES -->|classify: areas| PUB
     ABS --> LLM{{OpenRouter LLM<br>on demand}}
-    LLM -->|summarize: area texts| PAGES
-    LLM -->|translate: Spanish pages| PAGES
+    LLM -->|texts: area texts + Spanish pages| PAGES
     GROUP[content/group.yaml] --> RENDER
     PUB --> RENDER[main.py render]
     RENDER --> PAGES[docs/*.md<br>generated sections]
@@ -56,7 +55,7 @@ docs/                       public website (MkDocs, Material theme); <page>.es.m
 devdocs/                    these developer docs (MkDocs, readthedocs theme)
 tests/                      pytest, no network needed
 mkdocs.yml, mkdocs.dev.yml  site configurations
-.github/workflows/          ci.yml, pages.yml, update-content.yml, summarize-areas.yml, translate-site.yml
+.github/workflows/          ci.yml, pages.yml, update-content.yml, update-texts.yml
 ```
 
 ## Design choices

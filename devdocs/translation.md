@@ -19,17 +19,28 @@ demand**; publication titles and references are never translated.
   the area titles, descriptions and photo descriptions come from `content/group.es.yaml`.
 - `docs/publication_list.es.md` is generated as a whole by `render`, like the English list.
 
-## Translating
+## Updating the texts: one operation
+
+The language-model texts are updated **on demand, in one operation**: the research-area introductions and the
+Spanish version together.
 
 ```bash
-uv run python main.py translate                            # pages whose English changed, and the area names
+uv run python main.py texts                                # area introductions, then the Spanish version
+uv run python main.py texts --area mangroves               # only this area's introduction, then the Spanish version
+```
+
+Or on GitHub, without installing anything: **Actions → Update the site texts → Run workflow**. It opens a pull
+request with the changes and one report (what was written, what was translated, one cost line) for review. Both
+need `OPENROUTER_API_KEY` (in `.env` locally, as a repository secret on GitHub).
+
+The steps can also be run on their own:
+
+```bash
+uv run python main.py summarize                            # only the area introductions (English)
+uv run python main.py translate                            # only the translation: pages whose English changed
 uv run python main.py translate --page about.md            # one page (repeatable), even if unchanged
 uv run python main.py translate --all                      # every page again
 ```
-
-Or on GitHub, without installing anything: **Actions → Translate the site into Spanish → Run workflow**. It opens a
-pull request with the translation and a report for review. Both need `OPENROUTER_API_KEY` (in `.env` locally, as a
-repository secret on GitHub).
 
 What `translate` does:
 
@@ -54,8 +65,8 @@ Spanish pages and `content/group.es.yaml` can be corrected by hand. `translate` 
 its English page changes (or with `--page` / `--all`), so a correction stays until the English text is edited.
 Edit outside the generated sections: those are rewritten by `render`.
 
-After a change to an English page, the Spanish page shows the old translation until `translate` runs again.
-`main.py summarize` changes the English area introductions, so run `translate` after it.
+After a change to an English page, the Spanish page shows the old translation until the texts are updated
+(`texts` or `translate`). `summarize` alone leaves the Spanish area pages behind; `texts` avoids that.
 
 ## Cost
 

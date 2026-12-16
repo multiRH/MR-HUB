@@ -237,3 +237,37 @@ def test_translate_command_failures(repo, capsys) -> None:
     )
     assert code == 1
     assert "Not translated" in capsys.readouterr().out
+
+
+def test_texts_command_summarizes_then_translates_what_changed(repo, tmp_path: Path) -> None:
+    paragraphs = json.dumps({"paragraphs": ["Motivation.", "Methods.", "Implementation.", "Results."]})
+    page = repo.docs_dir / "research" / "mangroves.md"
+    calls = []
+
+    def factory(settings, model):
+        calls.append(model)
+        if len(calls) == 1:
+            return fake_model(paragraphs)  # summarize
+        # translate, created after the summary was written: only the mangroves page changed
+        return fake_model(spanish(translation.prepare(page.read_text(encoding="utf-8"))))
+
+    report = tmp_path / "r.md"
+    assert cli.cmd_texts(repo, area_keys=["mangroves"], report_file=report, model_factory=factory) == 0
+    text = report.read_text(encoding="utf-8")
+    assert "Mangroves: written from" in text
+    assert "1 page(s) written" in text and "- research/mangroves.md" in text
+    assert "**OpenRouter usage:** 2 calls" in text  # one line for both steps
+    spanish_page = (repo.docs_dir / "research" / "mangroves.es.md").read_text(encoding="utf-8")
+    assert (
+        "Motivation." in spanish_page
+        and "source " + translation.source_hash(translation.prepare(page.read_text(encoding="utf-8"))) in spanish_page
+    )
+    assert cli.cmd_render(repo, check=True) == 0
+
+
+def test_texts_command_stops_when_nothing_was_written(repo, capsys) -> None:
+    assert cli.main(["--root", str(repo.root), "texts", "--area", "nope"]) == 1
+    assert "Unknown area(s): nope" in capsys.readouterr().err
+    assert cli.main(["--root", str(repo.root), "texts"]) == 1  # no API key in tests: no translation attempted
+    err = capsys.readouterr().err
+    assert "OPENROUTER_API_KEY" in err and "Nothing translated" not in err

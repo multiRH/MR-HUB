@@ -59,14 +59,18 @@ if the keywords would add an area that people did not choose. Avoid words shared
 ## Area texts
 
 The introduction of each area page sits between `<!-- BEGIN generated:summary -->` and
-`<!-- END generated:summary -->`. It is written **on demand**, not on a schedule:
+`<!-- END generated:summary -->`. It is written **on demand**, not on a schedule, together with the Spanish version
+in one operation:
 
 ```bash
-uv run python main.py summarize                      # all areas
-uv run python main.py summarize --area mangroves     # one area (repeatable)
+uv run python main.py texts                          # all areas, then the Spanish version
+uv run python main.py texts --area mangroves         # one area (repeatable), then the Spanish version
 ```
 
-or on GitHub: **Actions → Write research-area texts → Run workflow**, which opens a pull request for review.
+or on GitHub: **Actions → Update the site texts → Run workflow**, which opens a pull request for review.
+`texts` writes the area introductions, translates every page whose English changed (the rewritten area pages and
+any page edited by hand since; see [Spanish version](translation.md)) and re-renders the pages, with one report and
+one cost line. `main.py summarize` does only the first step.
 
 The model (`MRHUB_SUMMARY_MODEL`, default `anthropic/claude-sonnet-5.5`) reads the abstracts of the area's
 publications and writes four paragraphs: **motivation, methods, implementation and results**. It is told to use only

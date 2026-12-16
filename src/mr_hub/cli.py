@@ -10,6 +10,8 @@ Commands:
   publication; areas are only added, never removed; ``--check``: compare the rules with the areas set by hand).
 - ``summarize``: write the introduction of research-area pages from their abstracts with a language model (on demand,
   needs ``OPENROUTER_API_KEY``).
+- ``texts``: the on-demand text update in one run: ``summarize``, then ``translate`` (which picks up the rewritten
+  area pages and any English page edited since), then ``render``; one report.
 - ``translate``: translate the pages into Spanish with a language model (on demand, needs ``OPENROUTER_API_KEY``);
   only pages whose English changed, or ``--all``, or the ``--page`` given; then ``render``.
 - ``render``: write the generated sections (publication lists, area cards, home figures and latest papers).
@@ -194,20 +196,16 @@ def cmd_classify(
     return cmd_render(settings)
 
 
-def cmd_summarize(
-    settings: Settings,
-    *,
-    area_keys: list[str] | None = None,
-    report_file: Path | None = None,
-    model_factory: ModelFactory = make_chat_model,
-) -> int:
-    """Write the introduction of research-area pages from their abstracts. Returns the exit code."""
+def _summarize(
+    settings: Settings, *, area_keys: list[str] | None, model_factory: ModelFactory, tracker: UsageTracker
+) -> tuple[int, str]:
+    """Write the area introductions. Returns the exit code and the report (without the usage line)."""
     group = load_group(settings.group_file)
     known = {area.key for area in group.areas}
     unknown = sorted(set(area_keys or []) - known)
     if unknown:
         print(f"Unknown area(s): {', '.join(unknown)}. Known: {', '.join(sorted(known))}", file=sys.stderr)
-        return 1
+        return 1, ""
     areas = [area for area in group.areas if not area_keys or area.key in area_keys]
     publications = load_publications(settings.publications_file)
     abstracts = load_abstracts(settings.abstracts_file)
@@ -216,9 +214,8 @@ def cmd_summarize(
         prompt = load_prompt(settings.prompts_dir, summarize.PROMPT_NAME)
     except (LLMError, PromptError) as error:
         print(f"Summaries not written: {error}", file=sys.stderr)
-        return 1
+        return 1, ""
 
-    tracker = UsageTracker()
     lines = ["**Research-area texts:**", ""]
     failures = 0
     for area in areas:
@@ -240,26 +237,40 @@ def cmd_summarize(
         )
         write_summary(settings.docs_dir / area.page, block)
         lines.append(f"- {area.title}: written from {len(members)} publications")
-    _finish("\n".join(lines) + "\n\n" + _log_usage(settings, tracker), report_file)
-    return 1 if failures == len(areas) else 0
+    return (1 if failures == len(areas) else 0), "\n".join(lines) + "\n"
 
 
-def cmd_translate(
+def cmd_summarize(
     settings: Settings,
     *,
-    language: str = "es",
-    pages: list[str] | None = None,
-    force: bool = False,
+    area_keys: list[str] | None = None,
     report_file: Path | None = None,
     model_factory: ModelFactory = make_chat_model,
 ) -> int:
-    """Translate the pages (and area names) whose English changed, then re-render. Returns the exit code."""
+    """Write the introduction of research-area pages from their abstracts. Returns the exit code."""
+    tracker = UsageTracker()
+    code, report = _summarize(settings, area_keys=area_keys, model_factory=model_factory, tracker=tracker)
+    if report:
+        _finish(report + "\n" + _log_usage(settings, tracker), report_file)
+    return code
+
+
+def _translate(
+    settings: Settings,
+    *,
+    language: str,
+    pages: list[str] | None,
+    force: bool,
+    model_factory: ModelFactory,
+    tracker: UsageTracker,
+) -> tuple[int, str]:
+    """Translate the pages and area names whose English changed. Returns the exit code and the report."""
     docs = settings.docs_dir
     sources = {path.relative_to(docs).as_posix(): path for path in translation.source_pages(docs)}
     unknown = sorted(set(pages or []) - set(sources))
     if unknown:
         print(f"Unknown page(s): {', '.join(unknown)}. Pages: {', '.join(sources)}", file=sys.stderr)
-        return 1
+        return 1, ""
     chosen = {name: path for name, path in sources.items() if not pages or name in pages}
     prepared = {
         name: (translation.prepare(path.read_text(encoding="utf-8")), docs / localized_path(name, language))
@@ -271,17 +282,15 @@ def cmd_translate(
     areas_hash = translation.source_hash(translation.areas_source(group))
     areas_todo = force or stored_source(areas_file) != areas_hash
     if not todo and not areas_todo:
-        _finish(f"**Translation ({language}):** every page is up to date\n", report_file)
-        return cmd_render(settings)
+        return 0, f"**Translation ({language}):** every page is up to date\n"
     try:
         model = model_factory(settings, settings.translate_model)
         page_prompt = load_prompt(settings.prompts_dir, translation.PAGE_PROMPT)
         areas_prompt = load_prompt(settings.prompts_dir, translation.AREAS_PROMPT)
     except (LLMError, PromptError) as error:
         print(f"Nothing translated: {error}", file=sys.stderr)
-        return 1
+        return 1, ""
 
-    tracker = UsageTracker()
     written: list[str] = []
     failed: list[tuple[str, str]] = []
     for name in todo:
@@ -315,11 +324,57 @@ def cmd_translate(
             areas_status = f"not translated ({error})"
             failed.append(("area names", str(error)))
     report = translation.TranslateReport(
-        language, written, [n for n in prepared if n not in todo], [f for f in failed], areas_status
+        language, written, [n for n in prepared if n not in todo], failed, areas_status
     )
-    _finish(report.to_markdown() + "\n" + _log_usage(settings, tracker), report_file)
+    return (1 if failed and not written else 0), report.to_markdown()
+
+
+def cmd_translate(
+    settings: Settings,
+    *,
+    language: str = "es",
+    pages: list[str] | None = None,
+    force: bool = False,
+    report_file: Path | None = None,
+    model_factory: ModelFactory = make_chat_model,
+) -> int:
+    """Translate the pages (and area names) whose English changed, then re-render. Returns the exit code."""
+    tracker = UsageTracker()
+    code, report = _translate(
+        settings, language=language, pages=pages, force=force, model_factory=model_factory, tracker=tracker
+    )
+    if not report:
+        return code
+    _finish(report + ("\n" + _log_usage(settings, tracker) if tracker.records else ""), report_file)
     rendered = cmd_render(settings)
-    return 1 if failed and not written else rendered
+    return code or rendered
+
+
+def cmd_texts(
+    settings: Settings,
+    *,
+    area_keys: list[str] | None = None,
+    report_file: Path | None = None,
+    model_factory: ModelFactory = make_chat_model,
+) -> int:
+    """Update every LLM-written text in one run: the area introductions, then the Spanish version, then render.
+
+    The translation step picks up the rewritten area pages, and any English page edited since its last translation.
+    One report, with one usage line for both steps. Returns the exit code.
+    """
+    tracker = UsageTracker()
+    code, summaries = _summarize(settings, area_keys=area_keys, model_factory=model_factory, tracker=tracker)
+    if not summaries:
+        return code  # nothing was written (unknown area, no key): do not translate either
+    translated_code, translated = _translate(
+        settings, language="es", pages=None, force=False, model_factory=model_factory, tracker=tracker
+    )
+    _finish(
+        summaries + "\n" + (translated or "**Translation:** not run\n") + "\n" + _log_usage(settings, tracker),
+        report_file,
+    )
+    rendered = cmd_render(settings)
+    return code or translated_code or rendered
 
 
 def cmd_build(settings: Settings, *, offline: bool = False) -> int:
@@ -370,6 +425,12 @@ def build_parser() -> argparse.ArgumentParser:
     summarize_cmd.add_argument("--area", action="append", default=None, help="area key (repeatable; default: all)")
     summarize_cmd.add_argument("--report", type=Path, default=None, help=report_help)
 
+    texts_cmd = commands.add_parser(
+        "texts", help="rewrite the area texts and update the Spanish version (language model, one run)"
+    )
+    texts_cmd.add_argument("--area", action="append", default=None, help="area key (repeatable; default: all)")
+    texts_cmd.add_argument("--report", type=Path, default=None, help=report_help)
+
     translate_cmd = commands.add_parser("translate", help="translate the pages into Spanish with a language model")
     translate_cmd.add_argument("--page", action="append", default=None, help="page under docs/ (repeatable)")
     translate_cmd.add_argument("--all", action="store_true", help="translate every page, also unchanged ones")
@@ -399,6 +460,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 return cmd_classify(settings, check_all=args.all, check=args.check, report_file=args.report)
             case "summarize":
                 return cmd_summarize(settings, area_keys=args.area, report_file=args.report)
+            case "texts":
+                return cmd_texts(settings, area_keys=args.area, report_file=args.report)
             case "translate":
                 return cmd_translate(settings, pages=args.page, force=args.all, report_file=args.report)
             case "render":
