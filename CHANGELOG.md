@@ -33,8 +33,8 @@ All notable changes to the website and its tooling are listed here, newest first
 
 #### Changed
 
-- The introductions of the eight research-area pages are rewritten from the abstracts (all numbers checked against
-  the sources).
+- The introductions of the eight research-area pages are rewritten by the language model from the abstracts and
+  keywords (first generation; all numbers checked against the sources).
 - Four publications match no area (IoT design methodology, social finance on Web3, radiation monitoring, ESP32-CAM
   object size); they stay unassigned for the group to decide.
 
@@ -43,9 +43,9 @@ All notable changes to the website and its tooling are listed here, newest first
 - The first version of this PR sorted publications with a language model (`anthropic/claude-haiku-5.5`); replaced by
   the keyword rules, which agree with it on every publication. `MRHUB_CLASSIFY_MODEL` is gone.
 
-**OpenRouter usage:** 40 calls, 102,368 tokens (90,490 in / 11,878 out), $0.1278 (source: OpenRouter responses of
-this PR's runs: update 1 call, classify --all 29 (the removed LLM sorting), summarize 8 + 2). The keyword rules made
-no calls. Claude Code tokens are not included.
+**OpenRouter usage:** 48 calls, 126,269 tokens (107,888 in / 18,381 out), $0.2276 (source: OpenRouter responses of
+this PR's runs: update 1 call, classify --all 29 (the removed LLM sorting), summarize 8 + 2, final summarize of all
+areas 8). The keyword rules made no calls. Claude Code tokens are not included.
 
 ### Mobile optimization (`redesign` branch)
 
