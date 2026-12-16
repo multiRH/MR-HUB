@@ -1,0 +1,50 @@
+# Same checks locally (`uv run pre-commit install`) and in CI (.github/workflows/ci.yml).
+# CI runs the `pytest` and `docs` hooks in their own jobs: lint uses SKIP=pytest,docs.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-yaml
+        args: [--unsafe]  # mkdocs*.yml use !ENV and !!python/name tags
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: detect-private-key
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/astral-sh/uv-pre-commit
+    rev: 0.13.16
+    hooks:
+      - id: uv-lock
+
+  - repo: local
+    hooks:
+      - id: render-check
+        name: generated pages up to date
+        entry: uv run python main.py render --check
+        language: system
+        pass_filenames: false
+        files: ^(content/|docs/|src/)
+      - id: docs
+        name: docs (strict build of both sites)
+        entry: uv run python main.py build
+        language: system
+        pass_filenames: false
+        files: ^(docs/|devdocs/|content/|src/|mkdocs.*\.yml|CHANGELOG\.md)
+      - id: pytest
+        name: pytest
+        entry: uv run python -m pytest -q
+        language: system
+        pass_filenames: false
+        types: [python]

@@ -1,0 +1,35 @@
+name: Update content
+
+# Adds new publications from OpenAlex and re-renders the generated page sections, then opens a pull request.
+# Runs on the first day of every month and on demand (Actions -> Update content -> Run workflow).
+# Needs: Settings -> Actions -> General -> "Allow GitHub Actions to create and approve pull requests".
+
+on:
+  schedule:
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - run: uv sync --locked
+      - name: Update publications and pages
+        run: uv run python main.py update --report "$RUNNER_TEMP/report.md"
+        env:
+          OPENALEX_MAILTO: ${{ secrets.OPENALEX_MAILTO }}
+      - name: Open a pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: automation/update-content
+          delete-branch: true
+          commit-message: Update publications from OpenAlex
+          title: Update publications from OpenAlex
+          body-path: ${{ runner.temp }}/report.md
+          labels: content

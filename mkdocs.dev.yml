@@ -1,0 +1,61 @@
+# Developer documentation: how this repository works. Published at https://multirh.github.io/MR-HUB/dev/
+site_name: MR-HUB developer docs
+site_url: https://multirh.github.io/MR-HUB/dev/
+site_description: How to edit, update, test and publish the MR-HUB website.
+repo_url: https://github.com/multiRH/MR-HUB
+edit_uri: edit/main/devdocs/
+docs_dir: devdocs
+site_dir: site/dev
+copyright: Multi-Research-HUB, MIT License
+
+nav:
+  - Overview: index.md
+  - Editing guide: editing-guide.md
+  - Setup: setup.md
+  - Usage: usage.md
+  - Publications: publications.md
+  - Architecture: architecture.md
+  - Development: development.md
+  - API reference: reference.md
+  - Changelog: changelog.md
+
+theme:
+  name: readthedocs
+  highlightjs: true
+  hljs_languages:
+    - yaml
+    - bash
+  navigation_depth: 3
+
+extra_javascript:
+  - https://unpkg.com/mermaid@11/dist/mermaid.min.js
+  - js/mermaid-init.js
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            show_source: false
+            show_root_heading: true
+            members_order: source
+            docstring_style: google
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      use_pygments: false
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_div_format
