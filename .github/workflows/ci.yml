@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2  # only full version tags exist
       - run: uv sync --locked
       - name: pre-commit (without pytest and docs, which have their own jobs)
         run: uv run pre-commit run --all-files --show-diff-on-failure
@@ -35,7 +35,7 @@ jobs:
         os: [ubuntu-latest, windows-latest]
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2  # only full version tags exist
       - run: uv sync --locked
       - run: uv run python -m pytest
 
@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2  # only full version tags exist
       - run: uv sync --locked
       - name: Build the website and the developer docs (strict)
         run: uv run python main.py build
