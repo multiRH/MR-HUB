@@ -1,8 +1,16 @@
 # Frequency Analysis on the Electrical Grid
 
-Reliable electricity depends on a stable frequency, yet Central America has few public studies examining this critical metric. To help fill that gap, researchers analyzed El Salvador’s grid data from 2022–2023 using measurements from the national Transaction Unit (UT) SCADA system and the University of El Salvador’s FNET/GridEye sensors.
+<!-- BEGIN generated:summary -->
+<!-- Written by `main.py summarize` on 2026-12-16 with anthropic/claude-sonnet-5.5 from 4 publications (4 with abstract). Edit freely; running summarize again replaces this text. -->
 
-The study also links local frequency shifts to regional events by cross-referencing public reports of generation or load losses from the Regional Operating Entity (EOR), including impacts from the Mexican interconnection. This work shows why continuous monitoring and open regional data are key to identifying weak points, preventing outages, and supporting a more resilient power network for El Salvador and its neighbors.
+A power grid is stable only when its frequency stays close to its nominal value, and El Salvador's grid operates at 60 Hz. It is part of a regional electric system interconnected with Mexico, so a loss of generation or load elsewhere can disturb frequency here. Despite this, systematic monitoring and analysis of frequency and disturbance events has been limited in the country. We argue that such a program is needed so that problems can be anticipated rather than only corrected, and so that the quality and reliability of the regional electricity supply can improve.
+
+We combine descriptive statistics, event analysis and machine learning. We compare frequency data from the SCADA system of the Unidad de Transacciones, the Salvadoran market operator, with measurements from a Frequency Disturbance Recorder that the University of El Salvador contributes to the international FNET/GridEye project. We study the distribution of deviations and when disturbances occur, and we use public reports of generation and load losses from the Regional Operator to trace their origin. We also correlate disturbance counts with temperature. Finally, we train a Long Short-Term Memory network to forecast frequency, using resampling and normalization.
+
+We installed a Frequency Disturbance Recorder in El Salvador as part of FNET/GridEye and validated it against the operator's SCADA measurements. Our analysis covers high-resolution frequency records from September 2022 to June 2023, extended to the period 2022 to 2023 for the event analysis. We examined disturbances alongside regional generation and load losses, including those linked to the interconnection with Mexico. For the temperature study, we compared February, March and April of 2022, 2023 and 2024 against weather data from Tapachula, Mexico. We implemented the LSTM forecasting model on the recorder data.
+
+The recorder agreed with SCADA, so it is a reliable monitoring tool. Frequency averages nearly 60 Hz, typically between 59.93 and 60.07 Hz, with a standard deviation of about 0.025 Hz. Disturbances cluster on Sundays and in the early afternoon. The temperature link was weak: only one of nine cases showed a correlation, and it was moderate to strong. The LSTM reached an MSE of 0.01 and an R2 of 0.8375 at 6-second resolution, but it struggled with hourly data. These findings support continuous monitoring and short-term frequency forecasting.
+<!-- END generated:summary -->
 
 ![High-voltage power lines](../images_index/FREQ.jpg){ loading=lazy }
 Photo: Vladimir Fill / Pixabay

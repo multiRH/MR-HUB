@@ -6,7 +6,9 @@
 uv run python -m pytest
 ```
 
-The tests need no network: OpenAlex is replaced by a fake, and the site build skips the font download. They cover the
+The tests need no network and no API key: an autouse fixture removes `OPENROUTER_API_KEY`, ignores `.env` and blocks
+`requests.get`; OpenAlex and Crossref are replaced by fakes, the language model by LangChain's `GenericFakeChatModel`,
+and the site build skips the font download. They cover the
 OpenAlex conversion and its failures, merging, formatting, the generated sections, the command line (`main.py` end to
 end), a full strict build of both sites, and that the committed pages match `content/publications.yaml`. Coverage is
 printed after each run.

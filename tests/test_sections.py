@@ -67,8 +67,12 @@ def _site(tmp_path: Path) -> Path:
     (docs / "research").mkdir(parents=True)
     (docs / "index.md").write_text(
         "<!-- BEGIN generated:stats -->\n<!-- END generated:stats -->\n"
+        "<!-- BEGIN generated:areas -->\n<!-- END generated:areas -->\n"
         "<!-- BEGIN generated:latest -->\n<!-- END generated:latest -->\n",
         encoding="utf-8",
+    )
+    (docs / "research" / "index.md").write_text(
+        "# Research\n<!-- BEGIN generated:areas -->\n<!-- END generated:areas -->\n", encoding="utf-8"
     )
     for name in ("air", "water"):
         (docs / "research" / f"{name}.md").write_text(
@@ -80,8 +84,8 @@ def _site(tmp_path: Path) -> Path:
 def test_render_write_and_check(tmp_path: Path, publications, group) -> None:
     docs = _site(tmp_path)
     pages = render_pages(docs, publications, group)
-    assert len(outdated(pages)) == 4
-    assert len(write_pages(pages)) == 4
+    assert len(outdated(pages)) == 5
+    assert len(write_pages(pages)) == 5
     assert outdated(render_pages(docs, publications, group)) == []
     assert "10.1/new" in (docs / "research" / "water.md").read_text(encoding="utf-8")
 
@@ -98,3 +102,35 @@ def test_committed_pages_are_up_to_date() -> None:
     group = load_group(REPO_ROOT / "content" / "group.yaml")
     publications = load_publications(REPO_ROOT / "content" / "publications.yaml")
     assert outdated(render_pages(REPO_ROOT / "docs", publications, group)) == []
+
+
+def test_area_cards(group) -> None:
+    from mr_hub.website.sections import render_home_areas, render_research_areas
+
+    home = render_home_areas(group)
+    assert "images_index/thumbs/w.jpg){ loading=lazy width=800 height=450 }](research/water.md)" in home
+    assert "**[Air](research/air.md)**\n\n    Air pollution." in home
+    research = render_research_areas(group)
+    assert ":material-flask-outline:{ .lg } **[Water](water.md)**" in research
+
+
+def test_new_area_gets_a_page(tmp_path: Path, publications, group) -> None:
+    from mr_hub.website.sections import write_summary
+
+    docs = _site(tmp_path)
+    (docs / "research" / "water.md").unlink()
+    pages = render_pages(docs, publications, group)
+    page = docs / "research" / "water.md"
+    assert pages[page].startswith("# Water\n\n<!-- BEGIN generated:summary -->")
+    write_pages(pages)
+    write_summary(page, "New text.")
+    text = page.read_text(encoding="utf-8")
+    assert "<!-- BEGIN generated:summary -->\nNew text.\n<!-- END generated:summary -->" in text
+    assert outdated(render_pages(docs, publications, group)) == []  # render keeps the summary
+
+
+def test_every_area_page_is_in_the_menu() -> None:
+    """A new area needs its page in the `nav` of mkdocs.yml, or visitors cannot find it."""
+    nav = (REPO_ROOT / "mkdocs.yml").read_text(encoding="utf-8")
+    for area in load_group(REPO_ROOT / "content" / "group.yaml").areas:
+        assert f": {area.page}" in nav, f"add {area.page} to the nav in mkdocs.yml"

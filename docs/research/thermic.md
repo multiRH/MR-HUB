@@ -1,10 +1,16 @@
 # Monitoring of thermic heat
 
-With advancements in open and low-cost technologies, estimating land surface temperature (LST) using satellite remote sensing has become a viable alternative to traditional methods. LST is a key factor in understanding energy and water exchanges between land and atmosphere, influencing evaporation, crop production, and climate conditions.
+<!-- BEGIN generated:summary -->
+<!-- Written by `main.py summarize` on 2026-12-16 with anthropic/claude-sonnet-5.5 from 2 publications (1 with abstract). Edit freely; running summarize again replaces this text. -->
 
-In El Salvador, climate monitoring is limited, with only 27 weather stations covering the entire country. This study proposes a low-cost methodology for LST estimation using Landsat 8 satellite imagery and QGIS software. By leveraging thermal infrared data (8–14 μm), this approach enables accurate temperature mapping in areas lacking ground-based monitoring.
+Temperature at the land surface controls energy and water exchange between ground and atmosphere, and so it shapes evaporation, crop production and local climate. In El Salvador, climate monitoring is limited: only 27 weather stations cover the whole country. Rural towns and farming areas therefore have little temperature data, and heatwaves and water scarcity can go unnoticed. The same gap affects geothermal resources. Hot springs and thermal areas are rarely mapped, because ground-based measurements are scarce and costly to collect.
 
-The method was tested in the rural cities of Berlin, Alegría, and Santiago de María, demonstrating its effectiveness in identifying potential agricultural stressors like heatwaves and water scarcity. This research provides a scalable solution for climate monitoring and land-use decision-making in regions with limited resources.
+We rely on open, low-cost satellite data and free software. We use thermal infrared imagery from Landsat 8 (8-14 μm) to estimate land surface temperature, and we process it in QGIS, so that other groups with few resources can repeat the workflow. For geothermal work, we combine the thermal bands of Landsat 8 TIRS with a vegetation index (NDVI) to separate the effect of plant cover. From these inputs we estimate radiant heat flux and geothermal heat flux. We also take temperature measurements in the field to compare with the satellite estimates.
+
+We first applied the land surface temperature method in the rural towns of Berlin, Alegría and Santiago de María, areas without ground-based monitoring. We then extended the approach to geothermal heat flux mapping at four hot spring sites in El Salvador: San Vicente, Ahuachapán, San Miguel and La Unión. At these sites, we paired Landsat 8 TIRS imagery with field temperature measurements. Both studies use the same open tools, so the whole process can be reproduced without specialized equipment.
+
+The land surface temperature maps showed that the method can identify potential agricultural stressors, such as heatwaves and water scarcity, in towns with no weather stations. This gives a scalable way to monitor climate where resources are limited. The heat flux work applies the same satellite approach to thermal areas across four hot spring regions of the country. Together, these results show that open imagery and free software can supply thermal information for land-use decisions, agricultural planning and early geothermal exploration.
+<!-- END generated:summary -->
 
 ![Steam rising from geothermal ground](../images_index/thermal.jpg){ loading=lazy }
 Photo: GPoulsen / Pixabay

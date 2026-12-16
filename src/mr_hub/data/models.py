@@ -84,11 +84,22 @@ class Area:
         key: Identifier used in ``Publication.areas``.
         title: Display name.
         page: Page path relative to ``docs/``.
+        description: One sentence: the card text, also given to the language model that writes the area text.
+        image: Photo file name in ``docs/images_index/`` (its thumbnail is used on the home page card).
+        image_alt: Description of the photo, read aloud to blind visitors.
+        icon: Material icon for the research overview, e.g. ``material-volcano-outline``.
+        keywords: Words and phrases (English and Spanish) that sort publications into this area; see
+            :mod:`mr_hub.research.classify`.
     """
 
     key: str
     title: str
     page: str
+    description: str = ""
+    image: str = ""
+    image_alt: str = ""
+    icon: str = "material-flask-outline"
+    keywords: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)

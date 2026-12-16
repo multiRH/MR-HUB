@@ -18,7 +18,7 @@ uv run pre-commit install        # runs the checks on every commit
 
 | Group | Packages | Used for |
 |---|---|---|
-| (main) | `pillow`, `pyyaml`, `requests` | the `mr_hub` package: content files, OpenAlex, photos |
+| (main) | `langchain-openai`, `python-dotenv`, `pillow`, `pyyaml`, `requests` | the `mr_hub` package: language model, content files, OpenAlex, photos |
 | `docs` | `mkdocs`, `mkdocs-material`, `mkdocstrings` | building the website and these docs |
 | `dev` | `pytest`, `pytest-cov`, `ruff`, `pre-commit` | tests and checks |
 
@@ -28,7 +28,11 @@ Copy `.env.example` to `.env` (ignored by git) to set:
 
 | Variable | Purpose |
 |---|---|
+| `OPENROUTER_API_KEY` | Key for the language model ([OpenRouter](https://openrouter.ai/keys)); needed only by `summarize` (area texts). |
+| `MRHUB_SUMMARY_MODEL` | Optional OpenRouter model id for the area texts (default: `anthropic/claude-sonnet-5.5`). |
 | `OPENALEX_MAILTO` | Contact e-mail sent to OpenAlex to use its faster "polite pool". Optional; never written to any file. |
 
-The variable is read from the environment; export it in your shell or set it as a repository secret for GitHub
-Actions.
+`main.py` reads `.env` from the repository root; variables already set in the environment win. For GitHub Actions,
+add `OPENROUTER_API_KEY` (only for the *Write research-area texts* workflow) and optionally `OPENALEX_MAILTO` under
+**Settings → Secrets and variables → Actions**.
+`.env` is ignored by git: never commit it.

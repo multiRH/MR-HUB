@@ -36,6 +36,8 @@ uv sync                                   # install pinned dependencies
 uv run pre-commit install                 # checks on every commit
 uv run mkdocs serve                       # preview the website at http://127.0.0.1:8000
 uv run python main.py update              # add new publications from OpenAlex, re-render the pages
+uv run python main.py classify            # sort publications into research areas (keyword rules; --check to test them)
+uv run python main.py summarize           # rewrite the research-area texts (LLM, needs OPENROUTER_API_KEY)
 uv run python main.py render              # re-render the generated sections after editing content/
 uv run python main.py images              # shrink photos, write card thumbnails
 uv run python main.py build               # strict build: website -> site/, developer docs -> site/dev/
@@ -48,8 +50,12 @@ uv run python -m pytest                   # tests (no network needed)
   [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/).
 - Publications live once in `content/publications.yaml`. `main.py render` writes them into the publication page,
   each research page and the home page (figures and latest papers), between `<!-- BEGIN/END generated -->` markers.
-- `main.py update` asks [OpenAlex](https://openalex.org) for works co-authored by all members (matched by ORCID) and
-  adds new DOIs. It runs monthly and on demand in GitHub Actions and opens a pull request.
+- `main.py update` asks [OpenAlex](https://openalex.org) for works co-authored by all members (matched by ORCID),
+  adds new DOIs, fetches their abstracts and keywords (OpenAlex, Crossref, publisher pages) and sorts them into
+  research areas with keyword rules from `content/group.yaml` (no language model).
+  It runs monthly and on demand in GitHub Actions and opens a pull request.
+- `main.py summarize` writes each research area's introduction (motivation, methods, implementation, results) from
+  the abstracts, on demand, as a pull request for review.
 - Every push to `main` builds the website and the developer docs and publishes both on GitHub Pages.
 
 ## Structure
@@ -57,8 +63,10 @@ uv run python -m pytest                   # tests (no network needed)
 ```text
 main.py                     entry point: update, render, build
 src/mr_hub/                 Python package: core/ (settings), data/ (models, YAML store, OpenAlex),
-                            publications/ (merge, formatting), website/ (generated sections, images, build)
-content/                    group.yaml (members, areas), publications.yaml
+                            publications/ (merge, formatting), research/ (areas, texts),
+                            website/ (generated sections, images, build)
+content/                    group.yaml (members, areas), publications.yaml, abstracts.yaml
+prompts/                    prompt for the language model (area texts)
 docs/                       website pages; stylesheets/extra.css holds the theme
 devdocs/                    developer documentation (Read the Docs theme)
 tests/                      pytest suite

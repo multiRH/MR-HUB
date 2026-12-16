@@ -11,54 +11,56 @@ Each project starts from the same question: what is not being measured, and how 
 reliably? We build the sensors and IoT networks, the platforms that store and show the data, and the analysis or
 models on top.
 
+<!-- BEGIN generated:areas -->
 <div class="grid cards" markdown>
 
 -   :material-volcano-outline:{ .lg } **[Volcanic Activity](volcan.md)**
 
     ---
 
-    Real-time CO₂ monitoring of volcanic soils.
+    Wireless, real-time CO₂ monitoring of volcanic soils and gases by upgrading the sensors already in the field.
 
 -   :material-weather-hazy:{ .lg } **[Air Quality](air_quality.md)**
 
     ---
 
-    IoT networks that map air pollution in San Salvador.
+    Mobile and fixed IoT networks that map particulate matter and gases across San Salvador.
 
 -   :material-tree-outline:{ .lg } **[Mangroves](mangroves.md)**
 
     ---
 
-    Satellite monitoring of mangrove cover.
+    Satellite imagery and NDVI to follow mangrove cover in coastal wetlands such as the Jiquilisco Bay Ramsar site.
 
 -   :material-thermometer-high:{ .lg } **[Thermic Heat](thermic.md)**
 
     ---
 
-    Land surface temperature from satellite imagery.
+    Land surface temperature and geothermal heat flux from satellite imagery, for areas without weather stations.
 
 -   :material-volume-high:{ .lg } **[Urban Noise](urban_noise.md)**
 
     ---
 
-    Mobile sensor nodes and live noise maps.
+    Portable sensor nodes that turn street-level sound into live noise maps.
 
 -   :material-water-outline:{ .lg } **[Water Quality](water_quality.md)**
 
     ---
 
-    Real-time water monitoring for fish farming.
+    Real-time pH, dissolved oxygen and temperature monitoring for fish farming and aquaculture.
 
 -   :material-transmission-tower:{ .lg } **[Frequency Analysis](frequency_analysis.md)**
 
     ---
 
-    Stability of the electrical grid.
+    How stable is El Salvador's electrical grid? Frequency data from SCADA and FNET/GridEye, and its prediction.
 
 -   :material-sprout-outline:{ .lg } **[Agriculture](agriculture.md)**
 
     ---
 
-    IoT for soil, cocoa fermentation and weather.
+    IoT for soil nutrients, cocoa fermentation, poultry farms and weather data on small farms.
 
 </div>
+<!-- END generated:areas -->
