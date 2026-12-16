@@ -18,7 +18,7 @@ uv run pre-commit install        # runs the checks on every commit
 
 | Group | Packages | Used for |
 |---|---|---|
-| (main) | `pyyaml`, `requests` | the `mr_hub` package: content files, OpenAlex |
+| (main) | `pillow`, `pyyaml`, `requests` | the `mr_hub` package: content files, OpenAlex, photos |
 | `docs` | `mkdocs`, `mkdocs-material`, `mkdocstrings` | building the website and these docs |
 | `dev` | `pytest`, `pytest-cov`, `ruff`, `pre-commit` | tests and checks |
 

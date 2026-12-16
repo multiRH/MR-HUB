@@ -29,6 +29,7 @@ src/mr_hub/
   publications/formatting.py  Markdown references, member names in bold
   website/sections.py       generated page sections between markers
   website/build.py          building both sites with MkDocs
+  website/images.py         photo resizing and card thumbnails
 content/
   group.yaml                members (ORCID), research areas, founding year
   publications.yaml         all publications
@@ -48,5 +49,8 @@ mkdocs.yml, mkdocs.dev.yml  site configurations
   website.
 - **Fonts served from the site.** The Material `privacy` plugin downloads the web fonts at build time, so visitors'
   browsers never contact Google.
+- **Phones first.** Most visitors use phones: photos are resized and the home cards use 800 × 450 thumbnails, images
+  load lazily, and below 720 px the cards put the thumbnail beside the text, the header is solid (Material copies
+  its colour into the browser bar) and hover effects are off.
 - **One Pages deployment for two sites.** The developer docs are built into `site/dev/` and published together with
   the website.

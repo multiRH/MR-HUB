@@ -29,3 +29,5 @@ Generated from the docstrings in `src/mr_hub/`.
 ::: mr_hub.website.sections
 
 ::: mr_hub.website.build
+
+::: mr_hub.website.images

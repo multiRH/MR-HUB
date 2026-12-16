@@ -251,14 +251,32 @@
 
 /* ---------- Phones ---------- */
 
+/* No lift-on-hover on touch screens: it sticks after a tap */
+@media (hover: none) {
+  .md-typeset .grid.cards > ul > li:hover,
+  .md-typeset .md-button:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
 @media screen and (max-width: 44.9375em) {
-  .mrh-hero {
-    grid-template-columns: 1fr;
-    padding: 1.5rem;
+  /* Solid header: cheaper than the blur on low-end phones, and Material copies it into the browser bar colour */
+  .md-header {
+    background-color: var(--md-default-bg-color);
+    backdrop-filter: none;
   }
 
-  .md-typeset .mrh-hero h1 {
-    font-size: 1.7rem;
+  .md-typeset h1 {
+    font-size: 1.6em;
+  }
+
+  /* Hero: small logo and tighter text, so the buttons are on the first screen */
+  .mrh-hero {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+    padding: 1.25rem;
   }
 
   .mrh-hero__logo {
@@ -266,17 +284,84 @@
   }
 
   .mrh-hero__logo img {
-    max-width: 220px;
+    max-width: 9rem;
+    margin: 0;
+  }
+
+  .md-typeset .mrh-hero h1 {
+    font-size: 1.45rem;
+  }
+
+  .md-typeset .mrh-hero .mrh-lead {
+    font-size: 0.8rem;
+  }
+
+  .md-typeset .mrh-hero p:has(> .md-button) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
 
   .md-typeset .md-button {
-    display: block;
+    flex: 1 1 auto;
+    margin: 0;
+    padding: 0.6em 1em;
     text-align: center;
-    margin: 0.5rem 0 0;
   }
 
+  /* Key figures: two per row, compact */
   .mrh-stats {
     grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .mrh-stat {
+    padding: 0.7rem 0.9rem;
+  }
+
+  .mrh-stat strong {
+    font-size: 1.3rem;
+  }
+
+  /* Research cards: thumbnail beside the text instead of on top */
+  .md-typeset .grid.cards.mrh-areas > ul > li {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    column-gap: 0.8rem;
+    align-items: start;
+    padding: 0;
+  }
+
+  .md-typeset .mrh-areas > ul > li > p:first-child {
+    grid-row: 1 / span 2;
+    align-self: stretch;
+    margin: 0;
+  }
+
+  .md-typeset .mrh-areas > ul > li > p:first-child a,
+  .md-typeset .mrh-areas img {
+    height: 100%;
+  }
+
+  .md-typeset .mrh-areas img {
+    min-height: 5.5rem;
+    aspect-ratio: auto;
+  }
+
+  .md-typeset .mrh-areas > ul > li > p:nth-child(2) {
+    margin: 0.6rem 0.8rem 0.2rem 0;
+  }
+
+  .md-typeset .mrh-areas > ul > li > p:nth-child(3) {
+    margin: 0 0.8rem 0.6rem 0;
+    font-size: 0.7rem;
+    line-height: 1.45;
+  }
+
+  /* Long DOIs and URLs wrap instead of widening the page */
+  .md-typeset a {
+    overflow-wrap: anywhere;
   }
 }
 
