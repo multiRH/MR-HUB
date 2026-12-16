@@ -5,7 +5,7 @@ All notable changes to the website and its tooling are listed here, newest first
 
 ## [Unreleased]
 
-### Publication type filter and an interactive Plotly chart (`feature/publication-filter`)
+### Publication type filter and an interactive Plotly chart ([#5](https://github.com/multiRH/MR-HUB/pull/5))
 
 #### Added
 
