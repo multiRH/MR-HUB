@@ -33,7 +33,7 @@ All notable changes to the website and its tooling are listed here, newest first
   overview page; theme stylesheet `docs/stylesheets/extra.css` (logo teal with a lava accent, light header, rounded
   cards, dark mode, phone layout); `site_url`, descriptions, footer navigation, links to GitHub and the developer docs.
 - Material `privacy` plugin: web fonts are served from the site, so visitors' browsers do not contact Google.
-- README badges (CI, Python, license), `CONTRIBUTING.md`, `CLAUDE.md`, PR template, `.env.example`,
+- README badges (CI, docs, Python, license), `CONTRIBUTING.md`, `CLAUDE.md`, PR template, `.env.example`,
   `.gitattributes` (LF line endings).
 
 #### Changed

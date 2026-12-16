@@ -1,6 +1,7 @@
 # MR-HUB website
 
 [![CI](https://github.com/multiRH/MR-HUB/actions/workflows/ci.yml/badge.svg)](https://github.com/multiRH/MR-HUB/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/badge/docs-developer-blue?logo=readthedocs&logoColor=white)](https://multirh.github.io/MR-HUB/dev/)
 [![Python](https://img.shields.io/badge/python-3.12%2B-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
