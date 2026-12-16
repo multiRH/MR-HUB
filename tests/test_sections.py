@@ -39,28 +39,61 @@ def test_publication_page_has_year_and_type_tabs(publications, group) -> None:
     page = render_publication_page(publications, group)
     assert "3 publications" in page and "**A. Lopez**" in page
     by_year, by_type = page.split('=== "By year"')[1].split('=== "By type"')
-    assert by_year.index(">2025 <span>1</span></h3>") < by_year.index(">2022 <span>") < by_year.index("10.1/old")
-    assert by_type.index(">Journals <span>") < by_type.index(">Chapters <span>") < by_type.index(">Proceedings <span>")
+    assert by_year.index(">2025</h3>") < by_year.index(">2022</h3>") < by_year.index("10.1/old")
+    assert by_type.index(">Journals</h3>") < by_type.index(">Chapters</h3>") < by_type.index(">Conference papers</h3>")
+    assert "<span>" not in by_year + by_type  # no counts next to the headings
     entries = [line for line in by_type.splitlines() if line.strip() and "<h3" not in line]
     assert all(line.startswith("    ") for line in entries)  # tab content must be indented
     assert by_year.count("[doi:") == by_type.count("[doi:") == 3
+    # every entry is tagged with its type on the line after it, for the type filter
+    assert '10.1/new)\n    { .mrh-pub data-kind="proceedings" }' in by_year
+    assert by_type.count('{ .mrh-pub data-kind="journal" }') == 1
+
+
+def test_publication_page_has_type_filter(publications, group) -> None:
+    page = render_publication_page(publications, group)
+    assert page.index('<div class="mrh-filter"') < page.index('<div class="mrh-pubs-chart"') < page.index("=== ")
+    assert 'data-kind="all" aria-pressed="true">All</button>' in page
+    assert 'data-kind="proceedings" aria-pressed="false">Conference papers</button>' in page
+    assert " hidden>" in page.split('\n\n<div class="mrh-pubs-chart')[0]  # shown by JavaScript only
 
 
 def test_publication_page_skips_empty_kinds(group) -> None:
     page = render_publication_page([make_publication()], group)
-    assert ">Journals <span>1</span>" in page and "Chapters" not in page
+    assert ">Journals</h3>" in page and ">Chapters</h3>" not in page
 
 
 def test_year_chart(publications, group) -> None:
+    import html
+    import json
+    import re
+
     from mr_hub.website.sections import render_year_chart
 
     chart = render_year_chart(publications, group.since)
-    assert chart.startswith('<figure class="mrh-chart">') and "\n\n" not in chart.split("</figure>")[0]
-    assert "Publications per year. 2020: 0, 2021: 0, 2022: 1" in chart  # from the founding year, empty years shown
-    assert chart.count('class="mrh-chart__bar"') == len({p.year for p in publications})
-    assert "<title>2025: 1 publication</title>" in chart
-    assert "| 2025 | 1 |" in chart  # table view
+    data = json.loads(html.unescape(re.search(r'data-chart="([^"]*)"', chart).group(1)))
+    assert data["years"] == [2020, 2021, 2022, 2023, 2024, 2025]  # from the founding year, empty years shown
+    assert [k["key"] for k in data["kinds"]] == ["journal", "chapter", "proceedings"]
+    assert data["counts"] == {
+        "journal": [0, 0, 1, 0, 0, 0],
+        "chapter": [0, 0, 0, 0, 1, 0],
+        "proceedings": [0, 0, 0, 0, 0, 1],
+    }
+    assert "| Year | Journals | Chapters | Conference papers | Total |" in chart
+    assert "| 2025 | 0 | 0 | 1 | 1 |" in chart  # table view, also without JavaScript
     assert render_year_chart([], 2020) == ""
+
+
+def test_chart_script_and_vendored_plotly() -> None:
+    import hashlib
+
+    config = (REPO_ROOT / "mkdocs.yml").read_text(encoding="utf-8")
+    assert "extra_javascript:\n  - javascripts/publications.js" in config
+    script = (REPO_ROOT / "docs" / "javascripts" / "publications.js").read_text(encoding="utf-8")
+    assert '"vendor/plotly-basic-4.3.1.min.js"' in script and "document$" in script
+    plotly = (REPO_ROOT / "docs" / "javascripts" / "vendor" / "plotly-basic-4.3.1.min.js").read_bytes()
+    # plotly.js-basic-dist-min 4.3.1 from npm (package integrity checked when it was added); keep it byte-identical
+    assert hashlib.sha256(plotly).hexdigest() == "ca71d82704e1e7fbc7cd0b8813845b048bbb0f56e4dae66188d2be2dc3f1f9aa"
 
 
 def test_area_block(publications, group) -> None:
@@ -150,3 +183,30 @@ def test_every_area_page_is_in_the_menu() -> None:
     nav = (REPO_ROOT / "mkdocs.yml").read_text(encoding="utf-8")
     for area in load_group(REPO_ROOT / "content" / "group.yaml").areas:
         assert f": {area.page}" in nav, f"add {area.page} to the nav in mkdocs.yml"
+
+
+def test_cache_busting_versions_local_files(tmp_path: Path) -> None:
+    from mkdocs.config.config_options import ExtraScriptValue
+
+    from mr_hub.website.cache_busting import on_config, versioned
+
+    (tmp_path / "css").mkdir()
+    (tmp_path / "css" / "a.css").write_text("a {}", encoding="utf-8")
+    (tmp_path / "b.js").write_text("1", encoding="utf-8")
+    first = versioned(tmp_path, "css/a.css")
+    assert first.startswith("css/a.css?v=") and len(first) == len("css/a.css?v=") + 8
+    assert versioned(tmp_path, "missing.css") == "missing.css"
+    assert versioned(tmp_path, "https://cdn.example/x.js") == "https://cdn.example/x.js"
+    assert versioned(tmp_path, "css/a.css?v=1") == "css/a.css?v=1"
+    (tmp_path / "css" / "a.css").write_text("a { color: red }", encoding="utf-8")
+    assert versioned(tmp_path, "css/a.css") != first  # new content, new URL
+
+    script = ExtraScriptValue("b.js")
+    config = {"docs_dir": str(tmp_path), "extra_css": ["css/a.css"], "extra_javascript": [script, "b.js"]}
+    on_config(config)
+    assert config["extra_css"][0].startswith("css/a.css?v=")
+    assert script.path.startswith("b.js?v=") and config["extra_javascript"][1].startswith("b.js?v=")
+
+
+def test_site_uses_cache_busting() -> None:
+    assert "hooks:\n  - src/mr_hub/website/cache_busting.py" in (REPO_ROOT / "mkdocs.yml").read_text(encoding="utf-8")

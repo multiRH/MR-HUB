@@ -6,7 +6,7 @@ Every publication is stored once, in `content/publications.yaml`. `main.py rende
 
 | Page | Content |
 |---|---|
-| `docs/publication_list.md` | A chart of publications per year, then all publications in two tabs: by year and by type (Journals, Chapters, Proceedings), newest first |
+| `docs/publication_list.md` | Type filter buttons, a chart of publications per year (data in `data-chart`, drawn by `docs/javascripts/publications.js` with Plotly) and its table, then all publications in two tabs: by year and by type (Journals, Chapters, Conference papers), newest first |
 | `docs/research/<area>.md` | Publications whose `areas` include that area |
 | `docs/index.md` | The number of publications and the five newest |
 

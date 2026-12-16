@@ -39,6 +39,7 @@ src/mr_hub/
   research/classify.py      sorting publications into research areas (keyword rules)
   research/summarize.py     writing the research-area texts (language model)
   website/sections.py       generated page sections between markers
+  website/cache_busting.py  MkDocs hook: ?v=<content hash> on the site's CSS and JS
   website/build.py          building both sites with MkDocs
   website/images.py         photo resizing and card thumbnails
 content/
@@ -46,7 +47,8 @@ content/
   publications.yaml         all publications
   abstracts.yaml            abstracts by DOI, with their source
 prompts/                    prompts for the language model (system + human)
-docs/                       public website (MkDocs, Material theme), stylesheets/extra.css
+docs/                       public website (MkDocs, Material theme), stylesheets/extra.css,
+                            javascripts/publications.js (type filter, Plotly chart; vendor/ = Plotly)
 devdocs/                    these developer docs (MkDocs, readthedocs theme)
 tests/                      pytest, no network needed
 mkdocs.yml, mkdocs.dev.yml  site configurations

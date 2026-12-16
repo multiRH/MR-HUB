@@ -10,7 +10,7 @@ from mr_hub.data.models import Kind, Member, Publication
 KIND_TITLES: dict[Kind, str] = {
     "journal": "Journals",
     "chapter": "Chapters",
-    "proceedings": "Proceedings",
+    "proceedings": "Conference papers",
 }
 
 

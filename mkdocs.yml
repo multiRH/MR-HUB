@@ -69,8 +69,15 @@ plugins:
   - privacy:
       enabled: !ENV [MKDOCS_PRIVACY, true]
 
+# Appends ?v=<content hash> to the files below, so browsers fetch them again after a change.
+hooks:
+  - src/mr_hub/website/cache_busting.py
+
 extra_css:
   - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/publications.js
 
 extra:
   generator: false

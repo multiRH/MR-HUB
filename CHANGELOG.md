@@ -5,6 +5,31 @@ All notable changes to the website and its tooling are listed here, newest first
 
 ## [Unreleased]
 
+### Publication type filter and an interactive Plotly chart ([#5](https://github.com/multiRH/MR-HUB/pull/5))
+
+#### Added
+
+- Publications page: buttons to show only **Journals**, **Chapters** or **Conference papers** (or **All**). They filter
+  the list in both tabs (hiding headings that become empty) and the chart.
+- The chart of publications per year is drawn with [Plotly](https://plotly.com/javascript/) (stacked by type, legend,
+  totals above the bars, hover values, redrawn for dark mode). Plotly's basic bundle (4.3.1, MIT) is self-hosted in
+  `docs/javascripts/vendor/` and loaded only on the publications page by `docs/javascripts/publications.js`, which
+  also works with Material's instant navigation. The table view stays as the version without JavaScript.
+- Cache busting: an MkDocs hook (`src/mr_hub/website/cache_busting.py`) appends `?v=<content hash>` to the site's own
+  stylesheet and script, and the Plotly file name carries its version, so browsers fetch them again after a change.
+
+#### Changed
+
+- No counts next to the year and type headings of the publication list.
+- "Proceedings" is called "Conference papers".
+
+#### Removed
+
+- The inline SVG chart from #4, replaced by the Plotly chart. On desktop it showed black bars: browsers kept the
+  previous `extra.css` (GitHub Pages allows 10 minutes of caching), which had no bar colour yet.
+
+**OpenRouter usage:** no calls.
+
 ### Publications per year, sorting by year or type ([#4](https://github.com/multiRH/MR-HUB/pull/4))
 
 #### Added

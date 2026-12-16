@@ -1,5 +1,7 @@
 # Same checks locally (`uv run pre-commit install`) and in CI (.github/workflows/ci.yml).
 # CI runs the `pytest` and `docs` hooks in their own jobs: lint uses SKIP=pytest,docs.
+# Vendored third-party files stay byte-identical to their release (checked against npm), so no hook touches them.
+exclude: ^docs/javascripts/vendor/
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
