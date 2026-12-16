@@ -7,7 +7,7 @@ together with developer docs (readthedocs theme) under `/dev/`.
 
 ```bash
 uv sync
-uv run python main.py update | abstracts | classify [--all] | summarize [--area KEY] | render [--check] | images | build [--offline]
+uv run python main.py update | abstracts | classify [--all|--check] | summarize [--area KEY] | render [--check] | images | build [--offline]
 uv run python -m pytest
 uv run pre-commit run --all-files
 ```
@@ -20,8 +20,10 @@ uv run pre-commit run --all-files
 - `main.py update` only appends new DOIs; it never changes or removes stored entries (they are curated by hand).
 - Research areas live in `content/group.yaml`; `render` generates the area cards (home, Research page) and creates
   missing area pages. The `summary` section of area pages is written only by `main.py summarize` (LLM, on demand).
-- LLM: OpenRouter via `core/llm.make_chat_model` only; prompts in `prompts/*.md` (`## System` / `## Human`);
-  classification only adds areas. `.env` (root, gitignored) holds `OPENROUTER_API_KEY`: never commit or print it.
+- Sorting into areas is LLM-free: keyword rules (`research/classify.py`, `keywords:` in `group.yaml`), only adds
+  areas; check keyword edits with `main.py classify --check` (a test fails if rules add an area people did not choose).
+  Publisher pages (`data/web.py`): respect robots.txt and skip bot checks, never work around them.
+- LLM (only `summarize`): OpenRouter via `core/llm.make_chat_model`; prompts in `prompts/*.md` (`## System` / `## Human`). `.env` (root, gitignored) holds `OPENROUTER_API_KEY`: never commit or print it.
 - Tests run offline (autouse fixture: no key, no .env, `requests.get` blocked): OpenAlex is faked (`fetcher=` / `get=`),
   the LLM by `tests.conftest.fake_model` via `model_factory=`, builds use `--offline` (env `MKDOCS_PRIVACY=false`
   disables the font-downloading privacy plugin).

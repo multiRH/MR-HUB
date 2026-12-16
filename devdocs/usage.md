@@ -15,9 +15,9 @@ uv run mkdocs serve -f mkdocs.dev.yml       # these developer docs
 
 | Command | What it does |
 |---|---|
-| `uv run python main.py update` | Asks OpenAlex for works by all members, adds new DOIs to `content/publications.yaml`, fetches their abstracts, sorts them into research areas, then runs `render`. |
-| `uv run python main.py abstracts` | Fetches missing abstracts from OpenAlex and Crossref into `content/abstracts.yaml`. |
-| `uv run python main.py classify [--all]` | Sorts publications without an area (or all) into research areas; only adds areas. |
+| `uv run python main.py update` | Asks OpenAlex for works by all members, adds new DOIs to `content/publications.yaml`, fetches their abstracts and keywords, sorts them into research areas (keyword rules), then runs `render`. |
+| `uv run python main.py abstracts` | Fetches missing abstracts and keywords from OpenAlex, Crossref and publisher pages into `content/abstracts.yaml`. |
+| `uv run python main.py classify [--all \| --check]` | Sorts publications without an area (or all) into research areas with keyword rules; only adds areas. `--check` compares the rules with the areas set by hand. |
 | `uv run python main.py summarize [--area KEY]` | Writes the introduction of research-area pages from the abstracts (on demand). |
 | `uv run python main.py update --dry-run` | Only reports what is new. |
 | `uv run python main.py render` | Writes the generated sections: publication list, research-page lists, area cards, home figures and latest papers. Creates missing area pages. |
@@ -32,7 +32,8 @@ uv run python main.py render
 uv run mkdocs serve
 ```
 
-All commands that use the language model accept `--report FILE` and end with a usage and cost line; see
+`update`, `abstracts`, `classify` and `summarize` accept `--report FILE`. Only `summarize` uses the language model;
+its report ends with a usage and cost line; see
 [Research areas](research-areas.md).
 
 ## Update publications on demand

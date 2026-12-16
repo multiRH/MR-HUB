@@ -18,8 +18,11 @@ members:
 
 # Research areas: add one here to add it to the site (see the developer docs, "Add a research area").
 # key: used in publications.yaml (`areas:`); page: path under docs/ (created by `main.py render` if missing);
-# description: card text and the scope used to sort new publications; image: photo in docs/images_index/;
-# icon: Material icon on the Research page (https://squidfunk.github.io/mkdocs-material/reference/icons-emojis/).
+# description: card text (also given to the language model that writes the area text); image: photo in
+# docs/images_index/; icon: Material icon on the Research page (https://squidfunk.github.io/mkdocs-material/reference/icons-emojis/).
+# keywords: words and phrases (English and Spanish) that sort publications into the area. They are searched in the
+# title (3 points each), the publication's keywords (2) and its abstract (1), ignoring case, accents and plurals; an
+# area needs 4 points. Check changes with `uv run python main.py classify --check`.
 areas:
   - key: volcanic_activity
     title: Volcanic Activity
@@ -28,6 +31,8 @@ areas:
     image: volcano.jpg
     image_alt: Lava rocks below a cloud-covered volcano
     icon: material-volcano-outline
+    keywords: [volcanic, volcano, volcanic gas, volcanic soil, crater, fumarole, volcan, volcanico, volcanica,
+      suelo volcanico]
   - key: air_quality
     title: Air Quality
     page: research/air_quality.md
@@ -35,6 +40,9 @@ areas:
     image: AQ.jpg
     image_alt: Factory chimneys smoking at sunset
     icon: material-weather-hazy
+    keywords: [air quality, air pollution, air pollutant, particulate matter, PM2.5, PM10, formaldehyde,
+      volatile organic compound, TVOC, atmospheric emission, vehicle emission, air quality index, calidad del aire,
+      contaminacion del aire, material particulado]
   - key: mangroves
     title: Mangroves
     page: research/mangroves.md
@@ -42,6 +50,7 @@ areas:
     image: mangrove.jpg
     image_alt: Mangrove roots in coastal water
     icon: material-tree-outline
+    keywords: [mangrove, manglar, Ramsar, wetland, humedal, coastal protected area, Jiquilisco, Barra de Santiago]
   - key: thermic_heat
     title: Thermic Heat
     page: research/thermic.md
@@ -49,6 +58,8 @@ areas:
     image: thermal.jpg
     image_alt: Steam rising from geothermal ground
     icon: material-thermometer-high
+    keywords: [land surface temperature, geothermal, heat flux, hot spring, thermal infrared, urban heat,
+      Landsat 8 TIRS, temperatura superficial, geotermia, geotermico]
   - key: urban_noise
     title: Urban Noise
     page: research/urban_noise.md
@@ -56,6 +67,8 @@ areas:
     image: noise.jpg
     image_alt: Busy road traffic
     icon: material-volume-high
+    keywords: [noise, noise pollution, noise map, sound level, sound pressure, acoustic, decibel, ruido,
+      contaminacion acustica]
   - key: water_quality
     title: Water Quality
     page: research/water_quality.md
@@ -63,6 +76,7 @@ areas:
     image: water.jpg
     image_alt: Lake shore with reeds
     icon: material-water-outline
+    keywords: [water quality, water parameter, dissolved oxygen, turbidity, calidad del agua, oxigeno disuelto]
   - key: frequency_analysis
     title: Frequency Analysis
     page: research/frequency_analysis.md
@@ -70,6 +84,9 @@ areas:
     image: FREQ.jpg
     image_alt: High-voltage power lines
     icon: material-transmission-tower
+    keywords: [power system frequency, grid frequency, electrical frequency, frequency disturbance,
+      frequency deviation, frequency monitoring, power grid, electrical grid, electric grid, grid disturbance, SCADA,
+      FNET, GridEye, red electrica, frecuencia electrica]
   - key: agriculture
     title: Agriculture
     page: research/agriculture.md
@@ -77,3 +94,5 @@ areas:
     image: cacao.jpg
     image_alt: Cocoa pods on a tree
     icon: material-sprout-outline
+    keywords: [agriculture, agricultural, farm, farming, crop, soil nutrient, cocoa, cacao, fermentation, poultry,
+      broiler, livestock, aquaculture, fish farming, tilapia, agricultura, agricola, cultivo]

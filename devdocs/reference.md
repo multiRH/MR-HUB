@@ -24,6 +24,8 @@ Generated from the docstrings in `src/mr_hub/`.
 
 ::: mr_hub.data.abstracts
 
+::: mr_hub.data.web
+
 ## Research areas
 
 ::: mr_hub.research.classify

@@ -59,7 +59,7 @@ Open a pull request. A check runs that tells you if the pages need regenerating;
 ## Add a research area
 
 See [Research areas](research-areas.md#adding-a-research-area): an area is a few lines in `content/group.yaml`
-plus a photo; the page and its cards are generated. In short:
+plus a photo and its keywords; the page and its cards are generated. In short:
 
 
 1. Create `docs/research/<new_area>.md` with a `# Title`, the text, and at the end:

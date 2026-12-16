@@ -20,7 +20,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 @pytest.fixture(autouse=True)
 def _offline(monkeypatch) -> None:
     """No test reaches the network or a real language model: no API key, no .env, no HTTP."""
-    for name in ("OPENROUTER_API_KEY", "OPENALEX_MAILTO", "MRHUB_CLASSIFY_MODEL", "MRHUB_SUMMARY_MODEL"):
+    for name in ("OPENROUTER_API_KEY", "OPENALEX_MAILTO", "MRHUB_SUMMARY_MODEL"):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setattr("mr_hub.core.config.load_dotenv", lambda *args, **kwargs: False)
 
@@ -52,7 +52,14 @@ def group() -> Group:
             Member(name="Ben Ruiz", orcid="0000-0000-0000-0002", name_pattern=r"B\.\s?Ruiz"),
         ),
         areas=(
-            Area(key="air", title="Air", page="research/air.md", description="Air pollution.", image="air.jpg"),
+            Area(
+                key="air",
+                title="Air",
+                page="research/air.md",
+                description="Air pollution.",
+                image="air.jpg",
+                keywords=("air quality", "particulate matter", "calidad del aire"),
+            ),
             Area(key="water", title="Water", page="research/water.md", description="Water quality.", image="w.png"),
         ),
         since=2020,
@@ -84,10 +91,20 @@ def publications() -> list[Publication]:
 class FakeResponse:
     """Stands in for ``requests.Response``."""
 
-    def __init__(self, payload: Any = None, status_code: int = 200, invalid_json: bool = False) -> None:
+    def __init__(
+        self,
+        payload: Any = None,
+        status_code: int = 200,
+        invalid_json: bool = False,
+        text: str = "",
+        headers: dict[str, str] | None = None,
+    ) -> None:
         self.payload = payload
         self.status_code = status_code
         self.invalid_json = invalid_json
+        self.text = text
+        self.content = text.encode("utf-8")
+        self.headers = headers or {}
 
     def json(self) -> Any:
         if self.invalid_json:

@@ -32,7 +32,7 @@ def load_group(path: Path) -> Group:
     try:
         return Group(
             members=tuple(Member(**member) for member in data["members"]),
-            areas=tuple(Area(**area) for area in data["areas"]),
+            areas=tuple(Area(**{**area, "keywords": tuple(area.get("keywords") or ())}) for area in data["areas"]),
             since=int(data["since"]),
         )
     except (KeyError, TypeError) as error:

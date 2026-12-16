@@ -2,10 +2,11 @@
 
 ```mermaid
 flowchart LR
-    OA[(OpenAlex / Crossref)] -->|main.py update| PUB[content/publications.yaml]
-    OA -->|abstracts| ABS[content/abstracts.yaml]
-    ABS --> LLM{{OpenRouter LLM}}
-    LLM -->|classify: areas| PUB
+    OA[(OpenAlex / Crossref /<br>publisher pages)] -->|main.py update| PUB[content/publications.yaml]
+    OA -->|abstracts, keywords| ABS[content/abstracts.yaml]
+    ABS --> RULES[keyword rules<br>group.yaml]
+    RULES -->|classify: areas| PUB
+    ABS --> LLM{{OpenRouter LLM<br>on demand}}
     LLM -->|summarize: area texts| PAGES
     GROUP[content/group.yaml] --> RENDER
     PUB --> RENDER[main.py render]
@@ -31,11 +32,12 @@ src/mr_hub/
   data/models.py            Publication, Member, Area, Group
   data/store.py             reading and writing the YAML content files
   data/openalex.py          OpenAlex client and conversion to Publication
-  data/abstracts.py         abstracts from OpenAlex and Crossref
+  data/abstracts.py         abstracts and keywords from OpenAlex, Crossref and publisher pages
+  data/web.py               reading publisher pages (meta tags, robots.txt, bot checks)
   publications/update.py    merging new works into the store
   publications/formatting.py  Markdown references, member names in bold
-  research/classify.py      sorting publications into research areas
-  research/summarize.py     writing the research-area texts
+  research/classify.py      sorting publications into research areas (keyword rules)
+  research/summarize.py     writing the research-area texts (language model)
   website/sections.py       generated page sections between markers
   website/build.py          building both sites with MkDocs
   website/images.py         photo resizing and card thumbnails
@@ -56,7 +58,9 @@ mkdocs.yml, mkdocs.dev.yml  site configurations
 - **Generated sections between markers.** Pages stay hand-written; only marked parts are replaced, so editors can
   change texts freely and the script never touches them.
 - **The YAML file wins over OpenAlex and the model.** Sources only add publications and areas; people curate.
-- **Language model behind a pull request.** Sorting and area texts are suggestions that a person reviews; every call
+- **Rules for sorting, a language model only for writing.** Sorting is keyword rules: free, repeatable and
+  explainable. The model only writes area texts, on demand.
+- **Everything behind a pull request.** Sorting and area texts are suggestions that a person reviews; every model call
   is logged with its cost.
 - **Strict builds.** Both sites are built with `--strict`, so a broken internal link fails CI instead of reaching the
   website.

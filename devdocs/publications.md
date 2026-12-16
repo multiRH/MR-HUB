@@ -32,8 +32,9 @@ that lists **all members' ORCID iDs** among its authors, and appends the DOIs th
 
 - Stored entries are **never changed or removed**, so manual corrections (titles, author spelling, links, areas) are
   safe, and papers missing from OpenAlex stay listed.
-- New entries get their abstract and are sorted into research areas by the language model (see
-  [Research areas](research-areas.md)); the pull request lists them so someone can check authors, title and areas.
+- New entries get their abstract and keywords and are sorted into research areas by keyword rules (see
+  [Research areas](research-areas.md)); the pull request lists them, with the keywords that matched, so someone can
+  check authors, title and areas.
 - If OpenAlex cannot be reached, nothing is changed and the command fails with a message.
 
 ORCID iDs are used rather than OpenAlex author IDs, because OpenAlex sometimes splits one person into several author

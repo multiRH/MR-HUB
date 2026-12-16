@@ -1,7 +1,8 @@
 name: Update content
 
-# Adds new publications from OpenAlex, fetches their abstracts, sorts them into research areas with the language
-# model (secret OPENROUTER_API_KEY; without it the areas are left empty), re-renders the pages and opens a pull request.
+# Adds new publications from OpenAlex, fetches their abstracts and keywords (OpenAlex, Crossref, publisher pages),
+# sorts them into research areas with keyword rules (no language model, no API key), re-renders the pages and opens a
+# pull request.
 # Runs on the first day of every month and on demand (Actions -> Update content -> Run workflow).
 # Needs: Settings -> Actions -> General -> "Allow GitHub Actions to create and approve pull requests".
 
@@ -25,7 +26,6 @@ jobs:
         run: uv run python main.py update --report "$RUNNER_TEMP/report.md"
         env:
           OPENALEX_MAILTO: ${{ secrets.OPENALEX_MAILTO }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       - name: Open a pull request
         uses: peter-evans/create-pull-request@v8
         with:

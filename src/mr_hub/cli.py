@@ -2,12 +2,14 @@
 
 Commands:
 
-- ``update``: add new publications from OpenAlex, fetch their abstracts, sort them into research areas with the
-  language model (if ``OPENROUTER_API_KEY`` is set), then ``render``.
-- ``abstracts``: fetch missing abstracts from OpenAlex and Crossref into ``content/abstracts.yaml``.
-- ``classify``: sort publications without a research area into areas (``--all``: check every publication; areas are
-  only added, never removed).
-- ``summarize``: write the introduction of research-area pages from their abstracts (on demand).
+- ``update``: add new publications from OpenAlex, fetch their abstracts and keywords, sort them into research areas
+  with keyword rules (no language model), then ``render``.
+- ``abstracts``: fetch missing abstracts and keywords from OpenAlex, Crossref and publisher pages into
+  ``content/abstracts.yaml``.
+- ``classify``: sort publications without a research area into areas with keyword rules (``--all``: check every
+  publication; areas are only added, never removed; ``--check``: compare the rules with the areas set by hand).
+- ``summarize``: write the introduction of research-area pages from their abstracts with a language model (on demand,
+  needs ``OPENROUTER_API_KEY``).
 - ``render``: write the generated sections (publication lists, area cards, home figures and latest papers).
   ``--check`` only reports out-of-date pages and fails if there are any.
 - ``build``: build the public site and the developer docs in strict mode.
@@ -31,6 +33,7 @@ from mr_hub.data.abstracts import complete_abstracts, load_abstracts, save_abstr
 from mr_hub.data.models import Publication
 from mr_hub.data.openalex import Getter, OpenAlexError, fetch_works, to_publication
 from mr_hub.data.store import ContentError, check_areas, load_group, load_publications, save_publications
+from mr_hub.data.web import LandingPages
 from mr_hub.publications.update import merge
 from mr_hub.research import classify, summarize
 from mr_hub.website.sections import MarkerError, outdated, render_pages, write_pages, write_summary
@@ -79,40 +82,30 @@ def cmd_render(settings: Settings, *, check: bool = False) -> int:
     return 0
 
 
-def _fill_abstracts(settings: Settings, publications: list[Publication], get: Getter | None) -> str:
-    """Fetch missing abstracts for ``publications`` and save them; returns a report line (never raises)."""
+def _fill_abstracts(
+    settings: Settings, publications: list[Publication], get: Getter | None, pages: LandingPages | None = None
+) -> str:
+    """Fetch missing abstracts and keywords for ``publications`` and save them; returns a report (never raises)."""
     abstracts = load_abstracts(settings.abstracts_file)
     try:
-        missing = complete_abstracts(
-            abstracts, [p.doi for p in publications], get=get, mailto=settings.openalex_mailto, timeout=settings.timeout
+        report = complete_abstracts(
+            abstracts,
+            [p.doi for p in publications],
+            get=get,
+            mailto=settings.openalex_mailto,
+            timeout=settings.timeout,
+            pages=pages,
         )
     except OpenAlexError as error:
         return f"**Abstracts:** not fetched ({error})\n"
     save_abstracts(settings.abstracts_file, abstracts)
-    if not missing:
-        return "**Abstracts:** all available\n"
-    listed = "\n".join(f"- {doi}" for doi in missing)
-    return f"**Abstracts missing** (paste them into `content/abstracts.yaml` with `source: manual`):\n\n{listed}\n"
+    return report.to_markdown()
 
 
-def _classify(
-    settings: Settings,
-    publications: list[Publication],
-    targets: list[Publication],
-    model_factory: ModelFactory,
-    tracker: UsageTracker,
-) -> str:
-    """Sort ``targets`` into areas in place; returns the report (never raises for LLM problems)."""
+def _classify(settings: Settings, targets: list[Publication]) -> str:
+    """Sort ``targets`` into areas in place with the keyword rules; returns the report."""
     group = load_group(settings.group_file)
-    try:
-        model = model_factory(settings, settings.classify_model)
-        prompt = load_prompt(settings.prompts_dir, classify.PROMPT_NAME)
-    except (LLMError, PromptError) as error:
-        return f"**Research areas:** not assigned ({error})\n"
-    abstracts = load_abstracts(settings.abstracts_file)
-    report = classify.classify_publications(
-        publications, targets, abstracts, group=group, model=model, prompt=prompt, tracker=tracker
-    )
+    report = classify.classify_publications(targets, load_abstracts(settings.abstracts_file), group=group)
     return report.to_markdown(group)
 
 
@@ -122,7 +115,6 @@ def cmd_update(
     dry_run: bool = False,
     report_file: Path | None = None,
     fetcher: Fetcher = fetch_from_openalex,
-    model_factory: ModelFactory = make_chat_model,
     get: Getter | None = None,
 ) -> int:
     """Add new publications from OpenAlex, sort them into areas, then re-render the pages. Returns the exit code."""
@@ -139,17 +131,15 @@ def cmd_update(
         _finish(summary, report_file)
         return 0
 
-    tracker = UsageTracker()
     summary += "\n" + _fill_abstracts(settings, report.added, get)
-    summary += "\n" + _classify(settings, merged, report.added, model_factory, tracker)
-    summary += "\n" + _log_usage(settings, tracker)
+    summary += "\n" + _classify(settings, report.added)
     save_publications(settings.publications_file, merged)
     _finish(summary, report_file)
     return cmd_render(settings)
 
 
 def cmd_abstracts(settings: Settings, *, report_file: Path | None = None, get: Getter | None = None) -> int:
-    """Fetch the missing abstracts of all publications. Returns the exit code."""
+    """Fetch the missing abstracts and keywords of all publications. Returns the exit code."""
     publications = load_publications(settings.publications_file)
     _finish(_fill_abstracts(settings, publications, get), report_file)
     return 0
@@ -159,20 +149,26 @@ def cmd_classify(
     settings: Settings,
     *,
     check_all: bool = False,
+    check: bool = False,
     report_file: Path | None = None,
-    model_factory: ModelFactory = make_chat_model,
     get: Getter | None = None,
 ) -> int:
-    """Sort publications into research areas (only adds areas). Returns the exit code."""
+    """Sort publications into research areas with the keyword rules (only adds areas). Returns the exit code.
+
+    With ``check``, nothing is fetched or written: the rules are compared with the areas set by hand.
+    """
     publications = load_publications(settings.publications_file)
+    if check:
+        group = load_group(settings.group_file)
+        result = classify.check_rules(publications, load_abstracts(settings.abstracts_file), group=group)
+        _finish(result.to_markdown(group), report_file)
+        return 0
     targets = publications if check_all else [p for p in publications if not p.areas]
     if not targets:
         _finish("**Research areas:** every publication has one\n", report_file)
         return 0
-    tracker = UsageTracker()
     summary = _fill_abstracts(settings, targets, get)
-    summary += "\n" + _classify(settings, publications, targets, model_factory, tracker)
-    summary += "\n" + _log_usage(settings, tracker)
+    summary += "\n" + _classify(settings, targets)
     save_publications(settings.publications_file, publications)
     _finish(summary, report_file)
     return cmd_render(settings)
@@ -218,7 +214,7 @@ def cmd_summarize(
         block = summarize.summary_block(
             paragraphs,
             sources=len(members),
-            with_abstract=sum(1 for p in members if p.key in abstracts),
+            with_abstract=sum(1 for p in members if (abstracts.get(p.key) or {}).get("abstract")),
             model=settings.summary_model,
             on=date.today(),
         )
@@ -258,18 +254,21 @@ def build_parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", required=True)
     report_help = "also write the report (Markdown) to this file"
 
-    update = commands.add_parser("update", help="add new publications from OpenAlex, sort them, re-render")
+    update = commands.add_parser("update", help="add new publications from OpenAlex, sort them into areas, re-render")
     update.add_argument("--dry-run", action="store_true", help="report new publications without writing")
     update.add_argument("--report", type=Path, default=None, help=report_help)
 
-    abstracts = commands.add_parser("abstracts", help="fetch missing abstracts from OpenAlex and Crossref")
+    abstracts = commands.add_parser(
+        "abstracts", help="fetch missing abstracts and keywords (OpenAlex, Crossref, publisher pages)"
+    )
     abstracts.add_argument("--report", type=Path, default=None, help=report_help)
 
-    classify_cmd = commands.add_parser("classify", help="sort publications without an area into research areas")
+    classify_cmd = commands.add_parser("classify", help="sort publications into research areas (keyword rules)")
     classify_cmd.add_argument("--all", action="store_true", help="check every publication (only adds areas)")
+    classify_cmd.add_argument("--check", action="store_true", help="compare the rules with the areas set by hand")
     classify_cmd.add_argument("--report", type=Path, default=None, help=report_help)
 
-    summarize_cmd = commands.add_parser("summarize", help="write the research-area texts from the abstracts")
+    summarize_cmd = commands.add_parser("summarize", help="write the research-area texts with a language model")
     summarize_cmd.add_argument("--area", action="append", default=None, help="area key (repeatable; default: all)")
     summarize_cmd.add_argument("--report", type=Path, default=None, help=report_help)
 
@@ -294,7 +293,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             case "abstracts":
                 return cmd_abstracts(settings, report_file=args.report)
             case "classify":
-                return cmd_classify(settings, check_all=args.all, report_file=args.report)
+                return cmd_classify(settings, check_all=args.all, check=args.check, report_file=args.report)
             case "summarize":
                 return cmd_summarize(settings, area_keys=args.area, report_file=args.report)
             case "render":

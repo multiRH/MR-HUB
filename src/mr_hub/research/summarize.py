@@ -7,7 +7,9 @@ afterwards; running ``summarize`` again replaces it.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from datetime import date
+from typing import Any
 
 from langchain_core.language_models import BaseChatModel
 from langchain_core.prompts import ChatPromptTemplate
@@ -41,20 +43,24 @@ class AreaText(BaseModel):
         return cleaned
 
 
-def describe_publications(publications: list[Publication], abstracts: dict[str, dict[str, str]]) -> str:
-    """The publication list given to the model, newest first."""
+def describe_publications(publications: list[Publication], abstracts: Mapping[str, Mapping[str, Any]]) -> str:
+    """The publication list given to the model, newest first, with keywords and abstracts."""
     blocks = []
     for publication in newest_first(publications)[:MAX_PUBLICATIONS]:
-        abstract = abstracts.get(publication.key, {}).get("abstract", "")
-        body = abstract[:MAX_ABSTRACT_CHARS] if abstract else "(no abstract available: use the title only)"
-        blocks.append(f"### {publication.year}: {publication.title}\nVenue: {publication.venue}\nAbstract: {body}")
+        entry = abstracts.get(publication.key) or {}
+        abstract = entry.get("abstract") or ""
+        body = abstract[:MAX_ABSTRACT_CHARS] if abstract else "(no abstract available: use the title and keywords only)"
+        lines = [f"### {publication.year}: {publication.title}", f"Venue: {publication.venue}"]
+        if entry.get("keywords"):
+            lines.append("Keywords: " + ", ".join(entry["keywords"]))
+        blocks.append("\n".join([*lines, f"Abstract: {body}"]))
     return "\n\n".join(blocks)
 
 
 def summarize_area(
     area: Area,
     publications: list[Publication],
-    abstracts: dict[str, dict[str, str]],
+    abstracts: Mapping[str, Mapping[str, Any]],
     *,
     model: BaseChatModel,
     prompt: ChatPromptTemplate,

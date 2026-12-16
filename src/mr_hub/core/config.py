@@ -16,7 +16,6 @@ OPENALEX_WORKS_URL = "https://api.openalex.org/works"
 CROSSREF_WORKS_URL = "https://api.crossref.org/works"
 OPENROUTER_URL = "https://openrouter.ai/api/v1"
 SITE_URL = "https://multirh.github.io/MR-HUB/"
-DEFAULT_CLASSIFY_MODEL = "anthropic/claude-haiku-5.5"
 DEFAULT_SUMMARY_MODEL = "anthropic/claude-sonnet-5.5"
 
 
@@ -30,7 +29,6 @@ class Settings:
             the ``OPENALEX_MAILTO`` environment variable; never written to any file.
         timeout: Seconds to wait for each OpenAlex or Crossref request.
         openrouter_api_key: Key for the language model (``OPENROUTER_API_KEY``); never shown or written anywhere.
-        classify_model: OpenRouter model that sorts publications into research areas (``MRHUB_CLASSIFY_MODEL``).
         summary_model: OpenRouter model that writes the research-area texts (``MRHUB_SUMMARY_MODEL``).
     """
 
@@ -38,7 +36,6 @@ class Settings:
     openalex_mailto: str | None = None
     timeout: float = 30.0
     openrouter_api_key: str | None = field(default=None, repr=False)
-    classify_model: str = DEFAULT_CLASSIFY_MODEL
     summary_model: str = DEFAULT_SUMMARY_MODEL
 
     @property
@@ -58,7 +55,7 @@ class Settings:
 
     @property
     def abstracts_file(self) -> Path:
-        """Abstracts by DOI, used to classify publications and write area texts (``content/abstracts.yaml``)."""
+        """Abstracts and keywords by DOI, for sorting publications and area texts (``content/abstracts.yaml``)."""
         return self.content_dir / "abstracts.yaml"
 
     @property
@@ -99,6 +96,5 @@ def load_settings(root: Path | str | None = None) -> Settings:
         root=resolved,
         openalex_mailto=os.environ.get("OPENALEX_MAILTO") or None,
         openrouter_api_key=os.environ.get("OPENROUTER_API_KEY") or None,
-        classify_model=os.environ.get("MRHUB_CLASSIFY_MODEL") or DEFAULT_CLASSIFY_MODEL,
         summary_model=os.environ.get("MRHUB_SUMMARY_MODEL") or DEFAULT_SUMMARY_MODEL,
     )
