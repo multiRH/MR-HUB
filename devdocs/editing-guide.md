@@ -48,10 +48,11 @@ Open a pull request. A check runs that tells you if the pages need regenerating;
 
 ## Add a photo
 
-1. Upload the image to `docs/images_index/` (*Add file → Upload files*). Use JPEG, about 1600 px wide and under
-   500 KB; large PNG photos make the site slow.
-2. Reference it in the page: `![What the photo shows](../images_index/photo.jpg)` from a research page, or
-   `images_index/photo.jpg` from the home page.
+1. Upload the image to `docs/images_index/` (*Add file → Upload files*). Prefer JPEG under 500 KB: most visitors
+   use phones, and large photos make the site slow. A maintainer runs `uv run python main.py images`, which shrinks
+   photos and makes the thumbnails used on the home page cards (a test fails while a photo is too large).
+2. Reference it in the page: `![What the photo shows](../images_index/photo.jpg){ loading=lazy }` from a research
+   page. Home page cards use the thumbnail: `images_index/thumbs/photo.jpg`.
 3. Always write a description in the square brackets: it is read aloud to blind visitors and indexed by search engines.
 4. Credit the photographer if the licence asks for it, e.g. *Photo: Name / Pixabay*.
 

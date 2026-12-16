@@ -6,6 +6,7 @@ Commands:
 - ``render``: write the generated sections (publication list, research-page lists, home figures and latest papers).
   ``--check`` only reports out-of-date pages and fails if there are any.
 - ``build``: build the public site and the developer docs in strict mode.
+- ``images``: resize and compress the photos in ``docs/images_index/`` and write their thumbnails.
 """
 
 from __future__ import annotations
@@ -89,6 +90,20 @@ def cmd_build(settings: Settings, *, offline: bool = False) -> int:
     return 0
 
 
+def cmd_images(settings: Settings) -> int:
+    """Optimize the site's photos for phones. Returns the exit code."""
+    from mr_hub.website.images import optimize_images  # Pillow is only needed for this command
+
+    report = optimize_images(settings.images_dir)
+    print(
+        f"Photos: {report.bytes_before // 1024} KB -> {report.bytes_after // 1024} KB; "
+        f"{len(report.written)} file(s) written."
+    )
+    for old, new in report.renamed.items():
+        print(f"Renamed {old} -> {new}: update the pages that use it.")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     """The argument parser of ``main.py``."""
     parser = argparse.ArgumentParser(prog="main.py", description="Maintain the MR-HUB website.")
@@ -104,6 +119,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     build = commands.add_parser("build", help="build the public site and the developer docs (strict)")
     build.add_argument("--offline", action="store_true", help="skip downloading web fonts")
+
+    commands.add_parser("images", help="resize and compress photos, write card thumbnails")
     return parser
 
 
@@ -116,6 +133,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return cmd_update(settings, dry_run=args.dry_run, report_file=args.report)
         if args.command == "render":
             return cmd_render(settings, check=args.check)
+        if args.command == "images":
+            return cmd_images(settings)
         return cmd_build(settings, offline=args.offline)
     except (ContentError, MarkerError) as error:
         print(f"Error: {error}", file=sys.stderr)

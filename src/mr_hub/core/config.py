@@ -49,6 +49,11 @@ class Settings:
         return self.root / "docs"
 
     @property
+    def images_dir(self) -> Path:
+        """Photos of the public website (``docs/images_index/``); thumbnails go in its ``thumbs/`` folder."""
+        return self.docs_dir / "images_index"
+
+    @property
     def site_configs(self) -> tuple[Path, Path]:
         """MkDocs configurations: the public site first, then the developer docs built into ``site/dev``."""
         return self.root / "mkdocs.yml", self.root / "mkdocs.dev.yml"

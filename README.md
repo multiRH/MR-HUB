@@ -1,6 +1,7 @@
 # MR-HUB website
 
 [![CI](https://github.com/multiRH/MR-HUB/actions/workflows/ci.yml/badge.svg)](https://github.com/multiRH/MR-HUB/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/badge/docs-developer-blue?logo=readthedocs&logoColor=white)](https://multirh.github.io/MR-HUB/dev/)
 [![Python](https://img.shields.io/badge/python-3.12%2B-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -36,6 +37,7 @@ uv run pre-commit install                 # checks on every commit
 uv run mkdocs serve                       # preview the website at http://127.0.0.1:8000
 uv run python main.py update              # add new publications from OpenAlex, re-render the pages
 uv run python main.py render              # re-render the generated sections after editing content/
+uv run python main.py images              # shrink photos, write card thumbnails
 uv run python main.py build               # strict build: website -> site/, developer docs -> site/dev/
 uv run python -m pytest                   # tests (no network needed)
 ```
@@ -55,7 +57,7 @@ uv run python -m pytest                   # tests (no network needed)
 ```text
 main.py                     entry point: update, render, build
 src/mr_hub/                 Python package: core/ (settings), data/ (models, YAML store, OpenAlex),
-                            publications/ (merge, formatting), website/ (generated sections, build)
+                            publications/ (merge, formatting), website/ (generated sections, images, build)
 content/                    group.yaml (members, areas), publications.yaml
 docs/                       website pages; stylesheets/extra.css holds the theme
 devdocs/                    developer documentation (Read the Docs theme)

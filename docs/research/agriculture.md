@@ -6,8 +6,8 @@ To address these challenges, we developed low-cost, IoT-based systems for soil n
 
 Field tests in El Salvador demonstrated reliable data transmission, successful georeferencing, and consistent monitoring performance. The meteorological station achieved a packet delivery rate exceeding 98%, while the cocoa fermentation system continuously monitored temperature, humidity, and pH over seven days. These solutions provide affordable, scalable, and replicable approaches to precision agriculture, agro-industrial process control, and environmental monitoring.
 
-![cacao.png](../images_index/cacao.png)
-Art by Pixabay. Photo from Maliflac.
+![Cocoa pods on a tree](../images_index/cacao.jpg){ loading=lazy }
+Photo: Maliflac / Pixabay
 
 ## Publications
 
