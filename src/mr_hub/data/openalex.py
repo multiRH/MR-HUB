@@ -28,7 +28,7 @@ class OpenAlexError(RuntimeError):
 def fetch_works(
     orcids: Iterable[str],
     *,
-    get: Getter = requests.get,
+    get: Getter | None = None,
     mailto: str | None = None,
     timeout: float = 30.0,
 ) -> list[dict[str, Any]]:
@@ -36,13 +36,14 @@ def fetch_works(
 
     Args:
         orcids: ORCID iDs of the members.
-        get: Function with the signature of ``requests.get``; replaced by a fake in tests.
+        get: Function with the signature of ``requests.get`` (default: ``requests.get``); a fake in tests.
         mailto: Optional contact e-mail for OpenAlex's polite pool.
         timeout: Seconds to wait per request.
 
     Raises:
         OpenAlexError: On a network error, an HTTP error or an unexpected response.
     """
+    get = get or requests.get
     orcids = list(orcids)
     if not orcids:
         raise ValueError("at least one ORCID iD is needed")

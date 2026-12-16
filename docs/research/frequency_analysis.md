@@ -1,8 +1,16 @@
 # Frequency Analysis on the Electrical Grid
 
-Reliable electricity depends on a stable frequency, yet Central America has few public studies examining this critical metric. To help fill that gap, researchers analyzed El Salvador’s grid data from 2022–2023 using measurements from the national Transaction Unit (UT) SCADA system and the University of El Salvador’s FNET/GridEye sensors.
+<!-- BEGIN generated:summary -->
+<!-- Written by `main.py summarize` on 2026-12-16 with anthropic/claude-sonnet-5.5 from 4 publications (4 with abstract). Edit freely; running summarize again replaces this text. -->
 
-The study also links local frequency shifts to regional events by cross-referencing public reports of generation or load losses from the Regional Operating Entity (EOR), including impacts from the Mexican interconnection. This work shows why continuous monitoring and open regional data are key to identifying weak points, preventing outages, and supporting a more resilient power network for El Salvador and its neighbors.
+Grid frequency is one of the most direct indicators of whether an electrical system is stable. In El Salvador, which is interconnected with the Regional Electric System and, through it, with Mexico, disturbances such as losses of generation or load can spread across borders and affect the quality of the power supply. Yet the country has had little systematic monitoring or analysis of its frequency behavior. Without that evidence, operators and researchers cannot see when and why disturbances occur, or anticipate them. This gap motivates our work on frequency analysis.
+
+We combine descriptive statistics, event analysis and machine learning. We compare measurements from a Frequency Disturbance Recorder (FDR) with SCADA records from the Unidad de Transacciones (UT) to check that the FDR is reliable. We then study the distribution of frequency and the days and hours at which disturbances cluster. We also use correlation analysis to relate disturbance counts to temperature in Mexico, and public reports of generation and load losses from the Regional Operator to trace the origin of specific events. Finally, we train a Long Short-Term Memory (LSTM) network on resampled, normalized time series to predict frequency.
+
+The University of El Salvador contributes to the international FNET/GridEye project by operating an FDR in the country, and its data complement the SCADA data from the UT. Our main dataset covers September 2022 to June 2023. For the temperature study we examined the hottest months, February to April, of 2022 to 2024, giving nine cases, using temperature data available for the Tapachula region of Mexico. We built the LSTM predictor on the high-resolution FDR time series and tested it at several resampling intervals, from 6 seconds to one hour.
+
+The FDR data agreed with SCADA-UT, confirming that it is suitable for monitoring. Frequency averaged nearly 60 Hz, typically between 59.93 and 60.07 Hz, with a standard deviation of about 0.025 Hz. Disturbances were more frequent on Sundays and in the afternoon. Temperature correlated with event counts in one of the nine cases, with moderate to strong correlations. The LSTM reached an MSE of 0.01 and an R2 of 0.8375 at 6-second resolution, but performed worse on hourly data. These results support continuous monitoring and short-term frequency forecasting for the Salvadoran grid.
+<!-- END generated:summary -->
 
 ![High-voltage power lines](../images_index/FREQ.jpg){ loading=lazy }
 Photo: Vladimir Fill / Pixabay

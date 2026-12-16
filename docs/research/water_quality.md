@@ -1,10 +1,16 @@
 # Monitoring of water quality
 
-Water quality is essential for environmental health and economic activities like fish farming. However, monitoring water parameters can be challenging in countries with limited resources and infrastructure, such as El Salvador. The lack of real-time monitoring can negatively impact fish health and production efficiency.
+<!-- BEGIN generated:summary -->
+<!-- Written by `main.py summarize` on 2026-12-16 with anthropic/claude-sonnet-5.5 from 1 publications (1 with abstract). Edit freely; running summarize again replaces this text. -->
 
-This study proposes a low-cost IoT-based system for real-time water quality monitoring. The system integrates an Atmega328 microcontroller with pH, dissolved oxygen (DO), and temperature sensors, along with a Wi-Fi transceiver for remote data transmission. A web application allows users to access real-time measurements and monitor water conditions from anywhere.
+Water quality is a critical environmental and human health issue, and detecting unusual changes in water parameters requires continuous monitoring. In many countries, including El Salvador, monitoring capabilities are limited or non-existent, so verification of water quality is difficult. This gap matters for fish farming, where pH, dissolved oxygen and temperature shape the conditions in which fish live. Without frequent measurements, producers have little warning of harmful changes. This motivates us to look for monitoring tools that are affordable and available in real time.
 
-A pilot test was conducted in a fish farm in El Salvador, demonstrating that the system effectively tracks water parameters. The results highlight its potential as an affordable and efficient solution for aquaculture and other water-dependent industries. This technology offers a scalable approach to improving water quality management in resource-limited regions.
+We approach this problem with low-cost telemetry based on Internet of Things technologies. Our design combines sensing, wireless communication and web-based access into a single architecture. It measures pH, dissolved oxygen and temperature, the parameters most relevant to aquaculture, and sends the readings over a Wi-Fi network to the Internet. We chose components that keep the cost low, because the aim is a system that farms and institutions with limited budgets can adopt.
+
+We built a real-time telemetry system around an Atmega328 microcontroller connected to pH, dissolved oxygen and temperature sensors. A Wi-Fi transceiver sends the measurements to a web application, where users can follow the water parameters remotely through the Internet. To evaluate the system under real conditions, we deployed it as an early use case in a fish farm in El Salvador. This deployment let us test the complete chain, from the sensors in the water to the remote display of the data.
+
+Preliminary field tests at the fish farm gave promising results. They indicate that our approach can be an efficient and cost-effective tool for monitoring water parameters in aquaculture. These tests were an early stage of evaluation, and we describe them as such. The system gives farmers and researchers remote, continuous access to water conditions, which supports the detection of unusual changes. It also offers a practical basis for water quality monitoring in settings where such capabilities have been lacking.
+<!-- END generated:summary -->
 
 ![Lake shore with reeds](../images_index/water.jpg){ loading=lazy }
 Photo: Jan-Mallander / Pixabay

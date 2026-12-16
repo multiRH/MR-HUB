@@ -97,3 +97,108 @@ def test_main_py_end_to_end() -> None:
     )
     assert result.returncode == 0, result.stdout + result.stderr
     assert "up to date" in result.stdout
+
+
+# --- research areas and texts (fake language model, fake HTTP) ---
+
+import json  # noqa: E402
+
+from mr_hub.data.abstracts import load_abstracts  # noqa: E402
+from tests.conftest import FakeResponse, fake_model  # noqa: E402
+
+
+def abstract_get(url, params=None, timeout=None):
+    """OpenAlex knows an abstract for 10.9/brand-new; Crossref knows nothing."""
+    if "openalex" in url:
+        return FakeResponse(
+            {"results": [{"doi": "https://doi.org/10.9/brand-new", "abstract_inverted_index": {"Mangroves.": [0]}}]}
+        )
+    return FakeResponse(status_code=404)
+
+
+def factory(*answers: str):
+    return lambda settings, model: fake_model(*answers)
+
+
+def test_update_fetches_abstract_and_assigns_areas(repo, tmp_path: Path) -> None:
+    before = load_publications(repo.publications_file)
+    new = make_publication("10.9/brand-new", 2027, title="Brand new mangrove paper")
+    report = tmp_path / "report.md"
+    code = cli.cmd_update(
+        repo,
+        report_file=report,
+        fetcher=lambda settings, orcids: [*before, new],
+        model_factory=factory(json.dumps({"areas": ["mangroves", "thermic_heat"], "new_area": "", "reason": "r"})),
+        get=abstract_get,
+    )
+    assert code == 0
+    stored = load_publications(repo.publications_file)[-1]
+    assert stored.areas == ["mangroves", "thermic_heat"]
+    assert load_abstracts(repo.abstracts_file)["10.9/brand-new"]["abstract"] == "Mangroves."
+    text = report.read_text(encoding="utf-8")
+    assert "Brand new mangrove paper → Mangroves, Thermic Heat" in text
+    assert "**OpenRouter usage:** 1 calls" in text
+    assert "Brand new mangrove paper" in (repo.docs_dir / "research" / "mangroves.md").read_text(encoding="utf-8")
+    assert repo.usage_log.exists()
+
+
+def test_update_without_key_still_adds_publication(repo, tmp_path: Path) -> None:
+    before = load_publications(repo.publications_file)
+    report = tmp_path / "report.md"
+    new = make_publication("10.9/no-key", 2027)
+    assert cli.cmd_update(repo, report_file=report, fetcher=lambda s, o: [*before, new]) == 0
+    text = report.read_text(encoding="utf-8")
+    assert "Abstracts:** not fetched" in text  # network is disabled in tests
+    assert "not assigned (OPENROUTER_API_KEY is not set" in text
+    assert load_publications(repo.publications_file)[-1].areas == []
+
+
+def test_abstracts_command_lists_missing(repo, capsys) -> None:
+    repo.abstracts_file.unlink(missing_ok=True)
+    assert cli.cmd_abstracts(repo, get=abstract_get) == 0
+    assert "Abstracts missing" in capsys.readouterr().out
+    assert cli.main(["--root", str(repo.root), "abstracts"]) == 0  # network disabled: reported, not raised
+
+
+def test_classify_only_publications_without_area(repo, capsys) -> None:
+    publications = load_publications(repo.publications_file)
+    without = [p for p in publications if not p.areas]
+    answers = [json.dumps({"areas": ["agriculture"], "new_area": "", "reason": "r"})] * len(without)
+    if without:
+        assert cli.cmd_classify(repo, model_factory=factory(*answers), get=abstract_get) == 0
+        assert all(p.areas for p in load_publications(repo.publications_file))
+    assert cli.cmd_classify(repo, model_factory=factory()) == 0
+    assert "every publication has one" in capsys.readouterr().out
+
+
+def test_classify_all_only_adds(repo) -> None:
+    before = {p.key: list(p.areas) for p in load_publications(repo.publications_file)}
+    answers = [json.dumps({"areas": ["urban_noise"], "new_area": "", "reason": "r"})] * len(before)
+    assert cli.cmd_classify(repo, check_all=True, model_factory=factory(*answers), get=abstract_get) == 0
+    for p in load_publications(repo.publications_file):
+        assert set(before[p.key]) <= set(p.areas) and "urban_noise" in p.areas
+
+
+def test_summarize_writes_area_pages(repo, tmp_path: Path) -> None:
+    paragraphs = json.dumps({"paragraphs": ["Motivation.", "Methods.", "Implementation.", "Results."]})
+    report = tmp_path / "r.md"
+    code = cli.cmd_summarize(repo, area_keys=["mangroves"], report_file=report, model_factory=factory(paragraphs))
+    assert code == 0
+    page = (repo.docs_dir / "research" / "mangroves.md").read_text(encoding="utf-8")
+    assert "Motivation.\n\nMethods.\n\nImplementation.\n\nResults.\n<!-- END generated:summary -->" in page
+    assert "Mangroves: written from" in report.read_text(encoding="utf-8")
+    assert cli.cmd_render(repo, check=True) == 0
+
+
+def test_summarize_failures(repo, capsys) -> None:
+    assert cli.main(["--root", str(repo.root), "summarize", "--area", "nope"]) == 1
+    assert "Unknown area(s): nope" in capsys.readouterr().err
+    assert cli.main(["--root", str(repo.root), "summarize"]) == 1  # no API key in tests
+    assert "OPENROUTER_API_KEY" in capsys.readouterr().err
+    assert cli.cmd_summarize(repo, area_keys=["mangroves"], model_factory=factory("bad", "bad")) == 1
+    assert "not written" in capsys.readouterr().out
+
+
+def test_classify_command_without_key(repo, capsys) -> None:
+    assert cli.main(["--root", str(repo.root), "classify", "--all"]) == 0
+    assert "not assigned (OPENROUTER_API_KEY" in capsys.readouterr().out

@@ -34,7 +34,7 @@ def test_report_markdown_lists_new_and_missing(publications) -> None:
     _, report = merge(publications[:1], [make_publication("10.1/z", 2026, title="Fresh")])
     text = report.to_markdown()
     assert "[Fresh](https://doi.org/10.1/z)" in text
-    assert "no research area yet" in text
+    assert "research areas" in text
     assert "not found on OpenAlex:** 1" in text
 
 

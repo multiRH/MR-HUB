@@ -1,10 +1,16 @@
 # Monitoring of air quality
 
-Air pollution is a major environmental and public health concern, especially in urban areas. In El Salvador, the Pan American Health Organization (PAHO) has identified a lack of adequate air quality monitoring. Currently, the Ministry of Environment (MARN) operates only three monitoring stations nationwide, limiting accurate assessments of pollution levels.
+<!-- BEGIN generated:summary -->
+<!-- Written by `main.py summarize` on 2026-12-16 with anthropic/claude-sonnet-5.5 from 7 publications (4 with abstract). Edit freely; running summarize again replaces this text. -->
 
-To address this issue, we developed a low-cost, mobile IoT-based system to monitor and map air quality. The system measures key pollutants, including particulate matter and formaldehyde, along with temperature and humidity. It also visualizes air quality using the Central American Air Quality Index (CAQI). A web-based platform enables real-time data storage, visualization, and geospatial mapping.
+Air pollution is a serious threat to human health, with sources that include factories, vehicles and the burning of fossil fuels. In El Salvador, monitoring capacity is very limited: the Ministry of Environment and Natural Resources (MARN) operates only three stations for the whole country, and the Pan American Health Organization (PAHO) has classed the country as unable to monitor air quality adequately. Without dense, affordable measurements, we cannot see which neighborhoods, hospitals or schools are exposed. This gap drives our work in San Salvador and nearby cities.
 
-A prototype was tested over a one-month period on 15 routes across San Salvador, revealing that air quality generally ranged from good to moderate. This innovative approach provides an affordable solution for public and private organizations to improve air quality monitoring and urban planning.
+We design low-cost IoT nodes and the data platforms behind them, and we propose a methodology and architecture that developing countries can reproduce. Our nodes combine an ESP32 microcontroller, a GSM module and a particulate matter sensor, later extended with GPS, SD storage, a display and further variables such as formaldehyde, CO2 and TVOC. Data are sent to a web platform and cloud storage, shown on dashboards and GIS maps, and compared against the Central American Air Quality Index (CAQI). We also apply statistical correlation analysis to the measurements.
+
+We built mobile stations that record position together with PM1.0, PM2.5, PM10, formaldehyde, temperature and humidity, giving 25 data fields per sample in the 2024 version. In early tests, three nodes ran for one month in San Salvador, Santa Ana and Cojutepeque. We then deployed a prototype on 15 routes in San Salvador in one month. Later work added CO2 and TVOC surveys between 5:00 a.m. and 8:00 p.m. along routes through hospitals, clinics, schools, universities and public spaces, as well as a fixed IoT network in the historic downtown and a portable system that also profiles noise.
+
+Across these campaigns, the CAQI for particulate matter was mainly in the good to moderate range in the cities we studied. In downtown San Salvador, CO2 and TVOC showed a strong positive correlation, which suggests shared sources such as vehicle emissions, and their index values mostly implied no significant health impact. Mapping still revealed local hotspots, such as the Rosales National Hospital, where heavy machinery was in use during renovation. The results show that low-cost mobile and fixed networks can produce street-level pollution maps where official coverage is sparse, and can support local decisions on health and urban planning.
+<!-- END generated:summary -->
 
 ![Factory chimneys smoking at sunset](../images_index/AQ.jpg){ loading=lazy }
 Photo: SD-Pictures / Pixabay

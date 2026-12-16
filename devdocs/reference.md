@@ -10,6 +10,10 @@ Generated from the docstrings in `src/mr_hub/`.
 
 ::: mr_hub.core.config
 
+::: mr_hub.core.llm
+
+::: mr_hub.core.prompts
+
 ## Data
 
 ::: mr_hub.data.models
@@ -17,6 +21,14 @@ Generated from the docstrings in `src/mr_hub/`.
 ::: mr_hub.data.store
 
 ::: mr_hub.data.openalex
+
+::: mr_hub.data.abstracts
+
+## Research areas
+
+::: mr_hub.research.classify
+
+::: mr_hub.research.summarize
 
 ## Publications
 

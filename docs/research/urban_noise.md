@@ -1,6 +1,16 @@
 # Monitoring of urban noise
 
-This study describes the design and field testing of a low-cost Mobile Internet of Things (M-IoT) platform for real-time urban noise monitoring and mapping. The system integrates portable nodes equipped with MEMS noise sensors and GSM communication to collect georeferenced sound-pressure data and transmit them to an online GIS platform that produces dynamic heat maps. A five-day pilot in downtown San Salvador, El Salvador, demonstrated its practicality: morning noise levels generally stayed below 60 dB, while afternoon measurements rose to 70–90 dB, with occasional peaks near 110 dB around busy intersections and Libertad Park. These results reveal a strong link between traffic density, pedestrian activity, and elevated acoustic pollution. Because the hardware is inexpensive and easily deployed, the approach is well suited to resource-constrained municipalities. By providing continuous, location-specific noise data, the system enables local authorities and planners to identify hotspots, implement targeted mitigation policies, and support healthier, more livable urban environments.
+<!-- BEGIN generated:summary -->
+<!-- Written by `main.py summarize` on 2026-12-16 with anthropic/claude-sonnet-5.5 from 2 publications (1 with abstract). Edit freely; running summarize again replaces this text. -->
+
+Noise is one of the least measured forms of urban pollution, yet it shapes how people live, walk and work in a city. Fixed monitoring stations are costly, and they describe only the few places where they stand. That leaves most streets unmeasured, a particular problem for cities in developing countries. In San Salvador, the capital of El Salvador, dense vehicular traffic and pedestrian activity meet in the old downtown. Local authorities need street-level evidence to manage noise, and they need it at a cost a city can afford.
+
+We treat noise as a spatial problem and measure it by moving through the city instead of fixing sensors in place. Our approach combines a Mobile Internet of Things (M-IoT) design with sound level sensors that report in dB SPL. Each reading carries a location, and the data travel over GSM to an online platform that stores and processes them. We then use GIS techniques to turn the georeferenced measurements into heat maps. More recently, we have extended the same portable approach to profile air pollution alongside noise.
+
+We built a portable M-IoT node that collects georeferenced noise levels in real time and sends them to our online platform. The platform stores the data and generates heat maps for viewing. We tested the system in the old downtown of San Salvador over five days. Operators carried the node along pedestrian routes, which let us cover streets, plazas and intersections that fixed instruments would miss. Our later work applies the same low-cost portable platform to noise and air pollution together, again with a case study in San Salvador.
+
+The maps showed clear patterns across the day. In the morning, noise stayed within acceptable limits, below 60 dB. In the afternoon, levels rose sharply to 70 to 90 dB across most of the study area, with peaks of up to 110 dB at specific places such as Libertad park and the main intersections. High noise coincided with heavy vehicular traffic and pedestrian activity. The system is cost-effective and scalable, and it gives local authorities live, map-based evidence for noise management decisions.
+<!-- END generated:summary -->
 
 ![Busy road traffic](../images_index/noise.jpg){ loading=lazy }
 Photo: aled7 / Pixabay

@@ -1,10 +1,16 @@
 # Monitoring of thermic heat
 
-With advancements in open and low-cost technologies, estimating land surface temperature (LST) using satellite remote sensing has become a viable alternative to traditional methods. LST is a key factor in understanding energy and water exchanges between land and atmosphere, influencing evaporation, crop production, and climate conditions.
+<!-- BEGIN generated:summary -->
+<!-- Written by `main.py summarize` on 2026-12-16 with anthropic/claude-sonnet-5.5 from 2 publications (1 with abstract). Edit freely; running summarize again replaces this text. -->
 
-In El Salvador, climate monitoring is limited, with only 27 weather stations covering the entire country. This study proposes a low-cost methodology for LST estimation using Landsat 8 satellite imagery and QGIS software. By leveraging thermal infrared data (8–14 μm), this approach enables accurate temperature mapping in areas lacking ground-based monitoring.
+Climate monitoring in El Salvador is sparse: only 27 weather stations cover the entire country. Many rural areas therefore have no ground-based temperature record. Land surface temperature shapes evaporation, crop production and local climate, so these gaps limit how well farmers and planners can detect heatwaves and water scarcity. A related gap concerns geothermal heat flux in the country's hot springs, which is hard to measure directly. We study both quantities where in-situ instruments are scarce.
 
-The method was tested in the rural cities of Berlin, Alegría, and Santiago de María, demonstrating its effectiveness in identifying potential agricultural stressors like heatwaves and water scarcity. This research provides a scalable solution for climate monitoring and land-use decision-making in regions with limited resources.
+We use open, low-cost satellite remote sensing as an alternative to traditional ground-based methods. For land surface temperature, we work with Landsat 8 thermal infrared data in the 8-14 μm range and process it in QGIS, a free and open-source geographic information system. We apply the same satellite-based approach to estimate geothermal heat flux. Using open data and open software keeps the methods affordable and lets other groups with limited resources repeat them.
+
+We built a low-cost workflow for land surface temperature mapping and tested it in three rural cities of El Salvador: Berlin, Alegría and Santiago de María. We then extended the satellite-based approach to geothermal heat flux mapping and applied it to hot spring areas in four locations: San Vicente, Ahuachapán, San Miguel and La Unión. Together, these case studies cover both agricultural towns and geothermally active zones in different parts of the country.
+
+The land surface temperature work showed that satellite imagery can produce temperature maps in areas that lack ground-based monitoring. These maps helped identify potential agricultural stressors such as heatwaves and water scarcity. The geothermal study shows that the same remote sensing approach can map heat flux at several hot spring sites. Together, these results offer a scalable, affordable option for climate monitoring and land-use decisions in El Salvador and in other regions with limited resources.
+<!-- END generated:summary -->
 
 ![Steam rising from geothermal ground](../images_index/thermal.jpg){ loading=lazy }
 Photo: GPoulsen / Pixabay

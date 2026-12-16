@@ -252,3 +252,12 @@
   url: https://www.researchgate.net/publication/373316436_A_Low-cost_IoT_Mobile_System_for_Air_Quality_Monitoring_in_Developing_Countries_a_Study_Case_in_El_Salvador
   areas:
   - air_quality
+- doi: 10.1109/igarss60577.2026.11730368
+  title: Remote Sensing Temporal Study of Mangrove Cover Changes in the Barra de Santiago Reserve, El Salvador
+  authors: O. O. Flores-Cortez, C. O. Pocasangre, F. Arévalo, R. Bonilla, R. Salgado, and J. Zuñiga
+  year: 2026
+  venue: IEEE International Geoscience and Remote Sensing Symposium (IGARSS), pp. 3866–3870
+  kind: proceedings
+  url: ''
+  areas:
+  - mangroves

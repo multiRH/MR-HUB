@@ -37,9 +37,8 @@ class UpdateReport:
         if self.added:
             lines += [
                 "",
-                "New entries have no research area yet: add the area keys (see `content/group.yaml`) under `areas:` "
-                "in `content/publications.yaml`, check the authors and title, then run "
-                "`uv run python main.py render`.",
+                "Check the new entries in `content/publications.yaml` (authors, title, and the research areas "
+                "suggested below); after a correction, run `uv run python main.py render`.",
             ]
         if self.not_in_source:
             lines += ["", f"**Kept, but not found on OpenAlex:** {len(self.not_in_source)}", ""]

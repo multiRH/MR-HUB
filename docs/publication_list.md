@@ -2,7 +2,7 @@
 
 # Publications
 
-28 publications co-authored by the MR-HUB members, newest first. Members are in **bold**; titles link to the full text where available.
+29 publications co-authored by the MR-HUB members, newest first. Members are in **bold**; titles link to the full text where available.
 
 ## Journals
 
@@ -31,6 +31,8 @@ B. A. Castillo-Rosales, L. D. Segovia-López, **C. Pocasangre**, **O.O. Flores-C
 **O. O. Flores-Cortez**, B. Cordero, **F. Arévalo**, **C. Pocasangre**, and W. Melendez (2026). [A Portable IoT-Enabled System for Georeferenced Soil Nutrient Screening in Agricultural Fields](https://www.researchgate.net/publication/413693054_A_Portable_IoT-Enabled_System_for_Georeferenced_Soil_Nutrient_Screening_in_Agricultural_Fields). Engineering Proceedings, 150(1), 117. [doi: 10.3390/engproc2026150117](https://doi.org/10.3390/engproc2026150117)
 
 **O. O. Flores-Cortez**, **C. O. P. Jiménez**, **F. Arévalo**, W. M. Valle and J. A. Díaz (2026). [An IoT Architecture for Monitoring Cocoa Fermentation Parameters: A Small-Scale Case Study](https://www.researchgate.net/publication/412206851_An_IoT_Architecture_for_Monitoring_Cocoa_Fermentation_Parameters_A_Small-Scale_Case_Study). 2026 6th International Conference on Electrical, Computer and Energy Technologies (ICECET), Rome, Italy, 2026, pp. 1-6. [doi: 10.1109/ICECET65726.2026.11633054](https://doi.org/10.1109/ICECET65726.2026.11633054)
+
+**O. O. Flores-Cortez**, **C. O. Pocasangre**, **F. Arévalo**, R. Bonilla, R. Salgado, and J. Zuñiga (2026). [Remote Sensing Temporal Study of Mangrove Cover Changes in the Barra de Santiago Reserve, El Salvador](https://doi.org/10.1109/igarss60577.2026.11730368). IEEE International Geoscience and Remote Sensing Symposium (IGARSS), pp. 3866–3870. [doi: 10.1109/igarss60577.2026.11730368](https://doi.org/10.1109/igarss60577.2026.11730368)
 
 **C. O. P. Jiménez**, **O. O. Flores-Cortez**, **F. Arévalo**, J. Lúe, C. Arce, M. Arrieta, J. Ramos, W. Meléndez, and J. Ramos (2025). [Application of Long Short-Term Memory Networks to Predict Electrical Frequency in El Salvador](https://www.researchgate.net/publication/401005529_Application_of_Long_Short-Term_Memory_Networks_to_Predict_Electrical_Frequency_in_El_Salvador). 2025 IEEE International Conference on Machine Learning and Applied Network Technologies (ICMLANT), San Salvador, El Salvador, 2025, pp. 1-6. [doi: 10.1109/ICMLANT68509.2025.11394737](https://doi.org/10.1109/ICMLANT68509.2025.11394737)
 

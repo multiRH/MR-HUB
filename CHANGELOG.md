@@ -5,6 +5,37 @@ All notable changes to the website and its tooling are listed here, newest first
 
 ## [Unreleased]
 
+### Research areas sorted by a language model, area texts from abstracts (`feature/research-areas`)
+
+#### Added
+
+- `main.py abstracts`: abstracts from OpenAlex, then Crossref, stored in `content/abstracts.yaml` with their source
+  (22 of 29 publications; 2 more from the group's earlier page texts; 5 Springer/LACCEI papers still missing).
+- `main.py classify [--all]`: sorts publications into one or more research areas with a language model (OpenRouter,
+  `anthropic/claude-haiku-5.5`); only adds areas, suggests a new area when none fits. `update` now does this for
+  new publications (secret `OPENROUTER_API_KEY` in GitHub Actions).
+- `main.py summarize [--area KEY]`: writes the introduction of research-area pages from the abstracts in four
+  paragraphs (motivation, methods, implementation, results) with `anthropic/claude-sonnet-5.5`; on demand, also as
+  the workflow *Write research-area texts* (opens a pull request).
+- New publication: *Remote Sensing Temporal Study of Mangrove Cover Changes in the Barra de Santiago Reserve*
+  (IGARSS 2026), sorted into Mangroves.
+- Areas are data: `group.yaml` areas have `description`, `image`, `image_alt`, `icon`; `render` generates the area
+  cards on the home and Research pages and creates missing area pages. Developer docs page *Research areas*.
+- LLM plumbing: one client factory (`core/llm.py`), prompts in `prompts/*.md`, JSON answers validated with bounds,
+  usage and cost per call (report line and local `data/llm_usage.csv`), prompt-injection rules. `.env` is read from
+  the root (`python-dotenv`).
+- Tests with fake models and fake HTTP; an autouse fixture keeps every test offline and key-free (105 tests).
+
+#### Changed
+
+- The introductions of the eight research-area pages are rewritten from the abstracts (all numbers checked against
+  the sources).
+- Four publications still have no area; the model suggests new areas for them: IoT design methodology, decentralized
+  Web3 platforms, radiation monitoring, embedded computer vision.
+
+**OpenRouter usage:** 40 calls, 102,368 tokens (90,490 in / 11,878 out), $0.1278 (source: OpenRouter responses of
+this PR's runs: update 1 call, classify --all 29, summarize 8 + 2). Claude Code tokens are not included.
+
 ### Mobile optimization (`redesign` branch)
 
 #### Added

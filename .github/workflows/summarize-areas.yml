@@ -1,0 +1,42 @@
+name: Write research-area texts
+
+# On demand only (Actions -> Write research-area texts -> Run workflow): rewrites the introduction of research-area
+# pages from the abstracts of their publications (motivation, methods, implementation, results), then opens a pull
+# request so a person reviews the text before it is published. Needs the secret OPENROUTER_API_KEY.
+
+on:
+  workflow_dispatch:
+    inputs:
+      areas:
+        description: "Area keys separated by spaces (see content/group.yaml); empty = all areas"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  summarize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2  # only full version tags exist
+      - run: uv sync --locked
+      - name: Write the texts
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          AREAS: ${{ inputs.areas }}
+        run: |
+          args=()
+          for key in $AREAS; do args+=(--area "$key"); done
+          uv run python main.py summarize "${args[@]}" --report "$RUNNER_TEMP/report.md"
+      - name: Open a pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: automation/area-texts
+          delete-branch: true
+          commit-message: Rewrite research-area texts from the abstracts
+          title: Rewrite research-area texts from the abstracts
+          body-path: ${{ runner.temp }}/report.md
+          labels: content

@@ -2,7 +2,11 @@
 
 ```mermaid
 flowchart LR
-    OA[(OpenAlex API)] -->|main.py update| PUB[content/publications.yaml]
+    OA[(OpenAlex / Crossref)] -->|main.py update| PUB[content/publications.yaml]
+    OA -->|abstracts| ABS[content/abstracts.yaml]
+    ABS --> LLM{{OpenRouter LLM}}
+    LLM -->|classify: areas| PUB
+    LLM -->|summarize: area texts| PAGES
     GROUP[content/group.yaml] --> RENDER
     PUB --> RENDER[main.py render]
     RENDER --> PAGES[docs/*.md<br>generated sections]
@@ -21,30 +25,39 @@ flowchart LR
 main.py                     entry point: update, render, build
 src/mr_hub/
   cli.py                    commands and argument parsing
-  core/config.py            paths and settings (Settings)
+  core/config.py            paths and settings (Settings), reads .env
+  core/llm.py               chat-model factory, JSON answers, usage tracking
+  core/prompts.py           loading prompts/*.md
   data/models.py            Publication, Member, Area, Group
   data/store.py             reading and writing the YAML content files
   data/openalex.py          OpenAlex client and conversion to Publication
+  data/abstracts.py         abstracts from OpenAlex and Crossref
   publications/update.py    merging new works into the store
   publications/formatting.py  Markdown references, member names in bold
+  research/classify.py      sorting publications into research areas
+  research/summarize.py     writing the research-area texts
   website/sections.py       generated page sections between markers
   website/build.py          building both sites with MkDocs
   website/images.py         photo resizing and card thumbnails
 content/
   group.yaml                members (ORCID), research areas, founding year
   publications.yaml         all publications
+  abstracts.yaml            abstracts by DOI, with their source
+prompts/                    prompts for the language model (system + human)
 docs/                       public website (MkDocs, Material theme), stylesheets/extra.css
 devdocs/                    these developer docs (MkDocs, readthedocs theme)
 tests/                      pytest, no network needed
 mkdocs.yml, mkdocs.dev.yml  site configurations
-.github/workflows/          ci.yml, pages.yml, update-content.yml
+.github/workflows/          ci.yml, pages.yml, update-content.yml, summarize-areas.yml
 ```
 
 ## Design choices
 
 - **Generated sections between markers.** Pages stay hand-written; only marked parts are replaced, so editors can
   change texts freely and the script never touches them.
-- **The YAML file wins over OpenAlex.** The source only adds; people curate.
+- **The YAML file wins over OpenAlex and the model.** Sources only add publications and areas; people curate.
+- **Language model behind a pull request.** Sorting and area texts are suggestions that a person reviews; every call
+  is logged with its cost.
 - **Strict builds.** Both sites are built with `--strict`, so a broken internal link fails CI instead of reaching the
   website.
 - **Fonts served from the site.** The Material `privacy` plugin downloads the web fonts at build time, so visitors'

@@ -84,11 +84,19 @@ class Area:
         key: Identifier used in ``Publication.areas``.
         title: Display name.
         page: Page path relative to ``docs/``.
+        description: One sentence: the card text, and the scope the language model classifies against.
+        image: Photo file name in ``docs/images_index/`` (its thumbnail is used on the home page card).
+        image_alt: Description of the photo, read aloud to blind visitors.
+        icon: Material icon for the research overview, e.g. ``material-volcano-outline``.
     """
 
     key: str
     title: str
     page: str
+    description: str = ""
+    image: str = ""
+    image_alt: str = ""
+    icon: str = "material-flask-outline"
 
 
 @dataclass(frozen=True)

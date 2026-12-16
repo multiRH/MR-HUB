@@ -33,7 +33,7 @@ water and ecosystems.</p>
 <!-- BEGIN generated:stats -->
 <div class="mrh-stats" markdown>
 <div class="mrh-stat"><strong>8</strong><span>research areas</span></div>
-<div class="mrh-stat"><strong>28</strong><span>publications</span></div>
+<div class="mrh-stat"><strong>29</strong><span>publications</span></div>
 <div class="mrh-stat"><strong>3</strong><span>core members, many student co-authors</span></div>
 <div class="mrh-stat"><strong>2021</strong><span>working together since</span></div>
 </div>
@@ -41,13 +41,14 @@ water and ecosystems.</p>
 
 ## Research areas
 
+<!-- BEGIN generated:areas -->
 <div class="grid cards mrh-areas" markdown>
 
 -   [![Lava rocks below a cloud-covered volcano](images_index/thumbs/volcano.jpg){ loading=lazy width=800 height=450 }](research/volcan.md)
 
     **[Volcanic Activity](research/volcan.md)**
 
-    Wireless, real-time CO₂ monitoring of volcanic soils by upgrading the sensors already in the field.
+    Wireless, real-time CO₂ monitoring of volcanic soils and gases by upgrading the sensors already in the field.
 
 -   [![Factory chimneys smoking at sunset](images_index/thumbs/AQ.jpg){ loading=lazy width=800 height=450 }](research/air_quality.md)
 
@@ -59,13 +60,13 @@ water and ecosystems.</p>
 
     **[Mangroves](research/mangroves.md)**
 
-    Satellite imagery and NDVI to follow mangrove cover in the Jiquilisco Bay Ramsar site.
+    Satellite imagery and NDVI to follow mangrove cover in coastal wetlands such as the Jiquilisco Bay Ramsar site.
 
 -   [![Steam rising from geothermal ground](images_index/thumbs/thermal.jpg){ loading=lazy width=800 height=450 }](research/thermic.md)
 
     **[Thermic Heat](research/thermic.md)**
 
-    Land surface temperature from Landsat 8, for areas without weather stations.
+    Land surface temperature and geothermal heat flux from satellite imagery, for areas without weather stations.
 
 -   [![Busy road traffic](images_index/thumbs/noise.jpg){ loading=lazy width=800 height=450 }](research/urban_noise.md)
 
@@ -77,21 +78,22 @@ water and ecosystems.</p>
 
     **[Water Quality](research/water_quality.md)**
 
-    Real-time pH, dissolved oxygen and temperature monitoring for fish farming.
+    Real-time pH, dissolved oxygen and temperature monitoring for fish farming and aquaculture.
 
 -   [![High-voltage power lines](images_index/thumbs/FREQ.jpg){ loading=lazy width=800 height=450 }](research/frequency_analysis.md)
 
     **[Frequency Analysis](research/frequency_analysis.md)**
 
-    How stable is El Salvador's electrical grid? Frequency data from SCADA and FNET/GridEye.
+    How stable is El Salvador's electrical grid? Frequency data from SCADA and FNET/GridEye, and its prediction.
 
 -   [![Cocoa pods on a tree](images_index/thumbs/cacao.jpg){ loading=lazy width=800 height=450 }](research/agriculture.md)
 
     **[Agriculture](research/agriculture.md)**
 
-    IoT for soil nutrients, cocoa fermentation and weather data on small farms.
+    IoT for soil nutrients, cocoa fermentation, poultry farms and weather data on small farms.
 
 </div>
+<!-- END generated:areas -->
 
 <p class="caption">Photos via Pixabay by Pixaline, SD-Pictures, organizatuempresa, GPoulsen, aled7, Jan-Mallander,
 Vladimir Fill and Maliflac.</p>

@@ -1,10 +1,16 @@
 # Monitoring of volcanic emissions
 
-El Salvador's volcanic activity requires continuous CO₂ monitoring to assess eruption risks. The Ministry of Environment currently uses LI-830 sensors, which, despite their reliability, lack wireless connectivity, real-time data access, and storage capabilities. These limitations make it difficult to efficiently track CO₂ emissions from volcanic soils.
+<!-- BEGIN generated:summary -->
+<!-- Written by `main.py summarize` on 2026-12-16 with anthropic/claude-sonnet-5.5 from 4 publications (3 with abstract). Edit freely; running summarize again replaces this text. -->
 
-To modernize this process, we developed an IoT-based system that upgrades existing LI-830 sensors by integrating an ESP32 microcontroller and a SIM800L transceiver. This innovation enables real-time CO₂ data collection and wireless transmission. A cloud-based web platform, built using Python and Google Cloud tools, provides remote access to measurements, allowing volcanologists to monitor and analyze CO₂ levels effectively.
+El Salvador has 23 volcanoes with significant past activity, and these volcanoes release gases, mainly CO2, through their craters and slopes. Measuring the presence and intensity of these gases is essential for assessing eruption risk. The Ministry of Environment and Natural Resources (MARN) is responsible for this monitoring, but its LI-830 sensors are more than 15 years old. They have no wireless, storage or mobile functions. Replacing them is costly, so we asked how the instruments already in the field could be made to work as modern, connected monitoring tools.
 
-A pilot test at Cerro Pacho demonstrated the system’s effectiveness in improving CO₂ surveillance. By upgrading existing equipment rather than replacing it, this solution offers a cost-efficient way to enhance volcanic monitoring in El Salvador and similar high-risk regions worldwide.
+We upgraded the existing LI-830 sensor with low-cost IoT technology instead of replacing it. We followed the IoT architecture reference model and built the node around inexpensive microcontrollers and wireless transceivers. We first used Bluetooth for short-range links to a phone, then moved to GPRS cellular transmission so data can leave the field immediately. On the software side, we wrote an Android app in Java, and we built a cloud platform with Python and Google Cloud tools for storage, processing and visualization. We also worked on georeferenced multi-sensor designs for volcanic gases.
+
+Our first system paired an ATmega328 microcontroller with an HC06 Bluetooth transceiver and an Android app that shows and stores CO2 measurements as volcanologists walk. We tested it in a field survey on the Santa Ana volcano. We then built a second node around an ESP32 microcontroller and a SIM800L transceiver. It sends data to an online platform with a web dashboard for real-time viewing. We piloted this node at Cerro Pacho, and it now forms a mobile station at the Physics School of the University of El Salvador.
+
+The work shows that a sensor more than 15 years old can become a wireless, real-time instrument with inexpensive components. Data now reach an online database as they are measured, so researchers no longer handle them by hand and can analyze them more quickly. The dashboard makes the results easier to read and interpret. The field tests on Santa Ana and Cerro Pacho show that the approach works on volcanic slopes. It gives volcanologists a practical way to profile and map CO2 emissions, and it points toward georeferenced multi-sensor monitoring of volcanic gases.
+<!-- END generated:summary -->
 
 ![Lava rocks below a cloud-covered volcano](../images_index/volcano.jpg){ loading=lazy }
 Photo: Pixaline / Pixabay

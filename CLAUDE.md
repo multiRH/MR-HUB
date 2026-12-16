@@ -7,7 +7,7 @@ together with developer docs (readthedocs theme) under `/dev/`.
 
 ```bash
 uv sync
-uv run python main.py update | render [--check] | images | build [--offline]
+uv run python main.py update | abstracts | classify [--all] | summarize [--area KEY] | render [--check] | images | build [--offline]
 uv run python -m pytest
 uv run pre-commit run --all-files
 ```
@@ -18,7 +18,12 @@ uv run pre-commit run --all-files
   `<!-- BEGIN generated:NAME -->` / `<!-- END generated:NAME -->` markers in `docs/` are generated: change the YAML
   and run `main.py render`, never edit them by hand. A test fails if they are out of date.
 - `main.py update` only appends new DOIs; it never changes or removes stored entries (they are curated by hand).
-- Tests run offline: OpenAlex is faked (`fetcher=` / `get=`), builds use `--offline` (env `MKDOCS_PRIVACY=false`
+- Research areas live in `content/group.yaml`; `render` generates the area cards (home, Research page) and creates
+  missing area pages. The `summary` section of area pages is written only by `main.py summarize` (LLM, on demand).
+- LLM: OpenRouter via `core/llm.make_chat_model` only; prompts in `prompts/*.md` (`## System` / `## Human`);
+  classification only adds areas. `.env` (root, gitignored) holds `OPENROUTER_API_KEY`: never commit or print it.
+- Tests run offline (autouse fixture: no key, no .env, `requests.get` blocked): OpenAlex is faked (`fetcher=` / `get=`),
+  the LLM by `tests.conftest.fake_model` via `model_factory=`, builds use `--offline` (env `MKDOCS_PRIVACY=false`
   disables the font-downloading privacy plugin).
 - Both sites build with `strict: true`; `site/` is the public site, `site/dev/` the developer docs.
 - Photos: keep each under 500 KB (a test checks); after adding one run `main.py images`. Home cards use

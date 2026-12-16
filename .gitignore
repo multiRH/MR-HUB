@@ -168,3 +168,6 @@ cython_debug/
 
 # IDE settings (personal)
 .idea/
+
+# Local data: LLM usage log
+data/
