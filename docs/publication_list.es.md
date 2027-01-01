@@ -2,11 +2,11 @@
 
 # Publicaciones
 
-29 publicaciones en coautoría de los miembros de MR-HUB. Los miembros aparecen en **negrita**; los títulos enlazan al texto completo cuando está disponible.
+30 publicaciones en coautoría de los miembros de MR-HUB. Los miembros aparecen en **negrita**; los títulos enlazan al texto completo cuando está disponible.
 
 <div class="mrh-filter" role="group" aria-label="Mostrar tipo de publicación" hidden><button type="button" data-kind="all" aria-pressed="true">Todas</button><button type="button" data-kind="journal" aria-pressed="false">Revistas</button><button type="button" data-kind="chapter" aria-pressed="false">Capítulos de libro</button><button type="button" data-kind="proceedings" aria-pressed="false">Congresos</button></div>
 
-<div class="mrh-pubs-chart" data-chart="{&quot;years&quot;: [2021, 2022, 2023, 2024, 2025, 2026], &quot;kinds&quot;: [{&quot;key&quot;: &quot;journal&quot;, &quot;label&quot;: &quot;Revistas&quot;}, {&quot;key&quot;: &quot;chapter&quot;, &quot;label&quot;: &quot;Cap\u00edtulos de libro&quot;}, {&quot;key&quot;: &quot;proceedings&quot;, &quot;label&quot;: &quot;Congresos&quot;}], &quot;counts&quot;: {&quot;journal&quot;: [0, 0, 0, 1, 2, 0], &quot;chapter&quot;: [0, 0, 0, 1, 1, 4], &quot;proceedings&quot;: [0, 0, 2, 5, 10, 3]}}" role="img" aria-label="Publicaciones por año y tipo; las cifras están en la tabla de abajo."></div>
+<div class="mrh-pubs-chart" data-chart="{&quot;years&quot;: [2021, 2022, 2023, 2024, 2025, 2026], &quot;kinds&quot;: [{&quot;key&quot;: &quot;journal&quot;, &quot;label&quot;: &quot;Revistas&quot;}, {&quot;key&quot;: &quot;chapter&quot;, &quot;label&quot;: &quot;Cap\u00edtulos de libro&quot;}, {&quot;key&quot;: &quot;proceedings&quot;, &quot;label&quot;: &quot;Congresos&quot;}], &quot;counts&quot;: {&quot;journal&quot;: [0, 0, 0, 1, 2, 1], &quot;chapter&quot;: [0, 0, 0, 1, 1, 4], &quot;proceedings&quot;: [0, 0, 2, 5, 10, 3]}}" role="img" aria-label="Publicaciones por año y tipo; las cifras están en la tabla de abajo."></div>
 
 <details class="mrh-chart__table" markdown>
 <summary>Mostrar como tabla</summary>
@@ -18,7 +18,7 @@
 | 2023 | 0 | 0 | 2 | 2 |
 | 2024 | 1 | 1 | 5 | 7 |
 | 2025 | 2 | 1 | 10 | 13 |
-| 2026 | 0 | 4 | 3 | 7 |
+| 2026 | 1 | 4 | 3 | 8 |
 
 </details>
 
@@ -46,6 +46,9 @@
 
     **O. O. Flores-Cortez**, **C. O. Pocasangre**, **F. Arévalo**, R. Bonilla, R. Salgado, and J. Zuñiga (2026). [Remote Sensing Temporal Study of Mangrove Cover Changes in the Barra de Santiago Reserve, El Salvador](https://doi.org/10.1109/igarss60577.2026.11730368). IEEE International Geoscience and Remote Sensing Symposium (IGARSS), pp. 3866–3870. [doi: 10.1109/igarss60577.2026.11730368](https://doi.org/10.1109/igarss60577.2026.11730368)
     { .mrh-pub data-kind="proceedings" }
+
+    V. A. P. Zepeda, O. O. F. Cortez, H. A. Colato, **C. O. Pocasangre**, and **F. Arévalo** (2026). [Red IoT de bajo costo para Monitoreo de Radiación Gamma y Vigilancia Radiológica Ambiental](https://doi.org/10.66778/lu.e02v07ed02.07). La Universidad, 7, pp. 83–96. [doi: 10.66778/lu.e02v07ed02.07](https://doi.org/10.66778/lu.e02v07ed02.07)
+    { .mrh-pub data-kind="journal" }
 
     <h3 class="mrh-pub-group">2025</h3>
 
@@ -122,6 +125,9 @@
 === "Por tipo"
 
     <h3 class="mrh-pub-group">Revistas</h3>
+
+    V. A. P. Zepeda, O. O. F. Cortez, H. A. Colato, **C. O. Pocasangre**, and **F. Arévalo** (2026). [Red IoT de bajo costo para Monitoreo de Radiación Gamma y Vigilancia Radiológica Ambiental](https://doi.org/10.66778/lu.e02v07ed02.07). La Universidad, 7, pp. 83–96. [doi: 10.66778/lu.e02v07ed02.07](https://doi.org/10.66778/lu.e02v07ed02.07)
+    { .mrh-pub data-kind="journal" }
 
     **O.O. Flores-Cortez**, **F. Arévalo**, and **C. Pocasangre** (2025). [Propuesta de metodología de diseño estratificado para sistemas IoT: Un marco para proyectos de investigación académica](https://www.researchgate.net/publication/395210124_Propuesta_de_metodologia_de_diseno_estratificado_para_sistemas_IoT_Un_marco_para_proyectos_de_investigacion_academica). Entorno, 1(79), 25–35. [doi: 10.5377/entorno.v1i78.19713](https://doi.org/10.5377/entorno.v1i78.19713)
     { .mrh-pub data-kind="journal" }

@@ -358,3 +358,17 @@
   - GPS tracking
   - sensor uncertainty
   - urban air pollution
+- doi: 10.66778/lu.e02v07ed02.07
+  source: openalex
+  abstract: 'Introducción: la vigilancia radiológica en instalaciones con fuentes radiactivas es esencial para garantizar la seguridad del personal y el cumplimiento de estándares internacionales. Sin embargo, en Centroamérica la implementación de redes de monitoreo se ha visto limitada por los altos costos de los equipos comerciales y la complejidad de las soluciones integradas. Este trabajo describe el desarrollo e implementación de una red de monitoreo de radiación gamma basada en una arquitectura IoT de bajo costo, compuesta por tres monitores (dos basados en detectores Geiger-Müller y uno en un detector de centelleo NaI(Tl)) con transmisión de datos en tiempo real mediante una plataforma web alojada en Google Sites. Metodología: se combinó el diseño y construcción de los prototipos con su calibración y validación experimental en el laboratorio secundario del CIAN, siguiendo las directrices del Organismo Internacional de Energía Atómica (OIEA) con una fuente de 137Cs. Resultados y discusión:
+    los equipos mostraron una operación estable durante varios meses, registrando tasas de dosis de fondo de 0.15 μSv/h y una detección consistente de eventos de radiación en el laboratorio de calibración. El desempeño técnico obtenido valida la efectividad de la arquitectura IoT frente a las soluciones comerciales tradicionales, superando las barreras de costo y complejidad operativa sin comprometer la precisión metrológica exigida por normativas internacionales. Conclusiones: la red desarrollada demuestra la viabilidad de implementar sistemas de vigilancia radiológica accesibles, escalables y replicables en la región, contribuyendo a la innovación tecnológica en el ámbito de la seguridad radiológica centroamericana.'
+  keywords:
+  - low-cost IoT
+  - gamma radiation monitoring
+  - Geiger-Muller counter
+  - NaI(Tl) detector
+  - radiation detectors
+  - real-time data transmission
+  - Google Sites
+  - radiation protection
+  - Central America

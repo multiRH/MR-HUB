@@ -33,7 +33,7 @@ agua y ecosistemas.</p>
 <!-- BEGIN generated:stats -->
 <div class="mrh-stats" markdown>
 <div class="mrh-stat"><strong>8</strong><span>áreas de investigación</span></div>
-<div class="mrh-stat"><strong>29</strong><span>publicaciones</span></div>
+<div class="mrh-stat"><strong>30</strong><span>publicaciones</span></div>
 <div class="mrh-stat"><strong>3</strong><span>miembros principales y numerosos investigadores</span></div>
 <div class="mrh-stat"><strong>2021</strong><span>trabajando juntos desde</span></div>
 </div>
